@@ -44,7 +44,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.3;stro
 .dg .say{position:absolute;left:12px;top:-56px;min-width:25px;height:25px;padding:0 7px;border-radius:13px;background:var(--sari);color:#2b1c00;font:800 14.5px/25px var(--metin);text-align:center}
 .dg.sec .ad{background:var(--sari);color:#2b1c00}
 .dg.sec.yl .ad::before{color:#2b1c00}
-.uy{position:absolute;left:0;top:0;width:0;height:0;transition:opacity .3s}
+.uy{position:absolute;left:0;top:0;width:0;height:0;transition:opacity .3s,visibility .3s}
 .uy button{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:auto;min-height:40px;padding:0 12px;font:700 18px/1 var(--bas);color:#fff;text-shadow:0 0 5px #10205c,0 0 8px #10205c,0 1px 2px #10205c}
 .uy.yer button{font-size:21px;pointer-events:none;opacity:.9}
 .mz{position:absolute;left:0;top:0;width:0;height:0}
@@ -62,7 +62,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.3;stro
 .yv{flex:none;width:44px;height:44px;border-radius:50%;background:var(--panel);box-shadow:var(--golge);display:grid;place-items:center}
 #baslik{position:absolute;z-index:3;left:0;right:0;top:calc(66px + env(safe-area-inset-top));text-align:center;pointer-events:none;padding:0 20px;transition:opacity .4s}
 #baslik h1{margin:0;font:700 clamp(30px,8.4vw,52px)/1.02 var(--bas);text-wrap:balance;text-shadow:0 2px 14px #0a0928}
-#baslik p{margin:6px auto 0;max-width:17em;font-size:17px;line-height:1.35;color:#dcdcff;text-shadow:0 1px 8px #0a0928}
+#baslik p{margin:6px auto 0;max-width:17em;font-size:17px;line-height:1.35;color:#dcdcff;text-shadow:0 0 4px #0a0928,0 0 10px #0a0928,0 0 18px #0a0928;font-weight:700}
 #baslik.yok{opacity:0}
 #sagda{position:absolute;z-index:4;right:calc(12px + env(safe-area-inset-right));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
 #altta{position:absolute;z-index:4;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px;padding:0 12px;pointer-events:none}
@@ -92,7 +92,12 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.3;stro
 #ray input:focus-visible{outline:none}
 #ray input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--sari)}
 
+#ara::placeholder{color:#b9bae8;opacity:1}
+#bliste{min-width:0;max-width:calc(100vw - 192px)}#sayac{overflow:hidden;text-overflow:ellipsis}
+.bos-gorsel::after{content:"Görsel yüklenemedi";display:block;padding:40px 20px;color:var(--yazi2);font-size:15px}
+#bildir{position:absolute;z-index:7;left:50%;transform:translateX(-50%);bottom:70px;width:max-content;max-width:calc(100% - 32px);background:#fff;color:#1b1a4b;font-weight:700;font-size:15px;padding:10px 16px;border-radius:14px;box-shadow:var(--golge)}
 #panel{position:fixed;left:0;right:0;bottom:0;max-height:64%;background:var(--panel);border-radius:24px 24px 0 0;box-shadow:0 -6px 30px rgba(4,3,30,.6);display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.8,.3,1);z-index:5}
+#panel:focus{outline:none}
 #panel.mini{max-height:calc(var(--zh,138px) + 8px)}
 #panel.mini #pic{overflow:hidden}
 #panel.kapali{transform:translateY(105%);visibility:hidden;transition:transform .22s ease-in,visibility 0s .22s}
@@ -161,12 +166,12 @@ ul.not li::marker{color:var(--camgobegi)}
 .z0{background:linear-gradient(160deg,#3aa05a 0 45%,#f3ca7a 45.500% 70%,#2f7ae2 70.500%)}.z1{background:linear-gradient(160deg,#5cc94f 0 28%,#f6e84c 28.500% 52%,#f7a440 52.500% 74%,#f2694f 74.500%)}.z2{background:linear-gradient(160deg,#66bd70 0 25%,#f7e078 25.500% 45%,#d9804d 45.500% 65%,#805c73 65.500% 82%,#f2f5ff 82.500%)}
 .anah{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left;font-weight:700;font-size:16px;border-top:1px solid var(--cizgi)}
 .anah span{flex:1}.anah small{display:block;font-weight:500;font-size:13px;color:var(--yazi2)}
-.anah i{width:44px;height:26px;border-radius:13px;background:var(--cizgi);position:relative;flex:none;transition:background .2s}.anah i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.anah i{width:44px;height:26px;border-radius:13px;background:#7273bd;position:relative;flex:none;transition:background .2s}.anah i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
 .anah[aria-pressed=true] i{background:var(--camgobegi)}.anah[aria-pressed=true] i::after{transform:translateX(18px)}
 #kutu{position:absolute;z-index:4;left:12px;right:12px;top:calc(64px + env(safe-area-inset-top));max-width:440px;display:grid;gap:8px;cursor:default;pointer-events:none}
 #kutu.sakla{display:none}
 #bkat.dolu{background:var(--camgobegi);color:var(--koyu)}
-#kutu>div{background:color-mix(in srgb,var(--panel) 93%,transparent);border-radius:16px;padding:8px;box-shadow:var(--golge);pointer-events:auto;min-width:0}
+#kutu>div{background:var(--panel);background:color-mix(in srgb,var(--panel) 93%,transparent);border-radius:16px;padding:8px;box-shadow:var(--golge);pointer-events:auto;min-width:0}
 .kb{display:flex;gap:6px;align-items:center}.kb>button:not(#iac){width:44px;height:44px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;flex:none}.kb>button:disabled{opacity:.35}
 #iac{flex:1;min-width:0;min-height:44px;text-align:center}#iac b{display:block;font:700 17px/1.2 var(--bas)}#iac span{display:block;font-size:14px;color:var(--yazi2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:underline;text-underline-offset:3px}
 .lej{display:flex;gap:12px;overflow-x:auto;padding:6px 4px 2px;scrollbar-width:none;touch-action:pan-x}.lej span{flex:none;font-size:13px;display:flex;align-items:center;gap:6px}
@@ -177,7 +182,9 @@ ul.not li::marker{color:var(--camgobegi)}
 #dac::after{content:"";position:absolute;inset:-5px 0}#dac i{width:14px;height:5px;border-radius:3px;background:#e0338f}
 .ge{position:absolute;left:0;top:0;width:0;height:0;will-change:transform;pointer-events:none}
 .ge button{position:absolute;transform:translate(-50%,calc(-50% + var(--y,0px)));white-space:nowrap;font:700 14px/1.15 var(--metin);color:#fff;text-shadow:0 0 4px rgba(10,10,50,.95),0 1px 3px rgba(10,10,50,.95),0 0 2px rgba(10,10,50,.95);text-align:center;pointer-events:auto;padding:4px 3px}
+.ge button::after{content:"";position:absolute;inset:-9px -2px}
 .ge button:disabled{color:#fff;cursor:inherit}.ge small{display:block;font-size:13px;font-weight:500}
+.ge.gz button{visibility:hidden}
 .ge.deniz button{color:#cdefff;font-size:15px}.ge.irmak button{color:#d8f1ff}.ge.sira button,.ge.ova button{font-family:var(--bas);font-size:16px}
 .ge i{position:absolute;transform:translate(-50%,-50%);font-style:normal;font-size:15px;color:#fff;text-shadow:0 1px 3px rgba(10,10,50,.9)}
 .ge.olay button{background:#fff;color:#8c1457;text-shadow:none;border-radius:10px;padding:5px 9px;font-size:13px;box-shadow:0 2px 6px rgba(4,3,30,.4)}.ge.olay i{width:12px;height:12px;border-radius:50%;background:#e0338f;border:2px solid #fff;font-size:0}
@@ -190,11 +197,14 @@ ul.not li::marker{color:var(--camgobegi)}
   #panel.mini{max-height:none}#panel.mini #pic{overflow:auto}
   #panel.kapali{transform:translateX(110%)}
   #pbas::before{display:none}
+  .cip{flex-wrap:wrap;overflow:visible}.lej{flex-wrap:wrap}
   .panelli #ust,.panelli #altta,.panelli #sagda{margin-right:436px}
 }
 @media (max-width:480px){.yz.ikinci{display:none}}
 @media (max-width:819px){.panelli #sagda,.panelli #altta,.panelli #kutu{display:none}}
 @media (max-height:520px) and (max-width:819px){#panel{max-height:88%}#baslik{display:none}#ray{height:58px}}
+@media (max-height:520px){#baslik{display:none}#ray{height:58px}#sagda{top:calc(62px + env(safe-area-inset-top));transform:none;gap:5px}#sagda .yv{width:40px;height:40px}}
+@media (max-height:520px) and (min-width:820px){.lej{flex-wrap:nowrap}#panel{top:8px;bottom:8px}.panelli #zaman{padding-right:448px}.panelli #kutu{max-width:calc(100% - 520px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -222,6 +232,7 @@ ul.not li::marker{color:var(--camgobegi)}
     <div id="kyuk" hidden><div class="lej2"><i style="background:#66bd70"></i><i style="background:#a8d66b"></i><i style="background:#f7e078"></i><i style="background:#f5b25c"></i><i style="background:#d9804d"></i><i style="background:#a35745"></i><i style="background:#805c73"></i><i style="background:#f2f5ff"></i></div><div class="lej3"><span>0</span><span>200</span><span>500</span><span>1000</span><span>1500</span><span>2000</span><span>3000</span><span>4000 m</span></div></div>
     <div id="ksu" hidden><button id="dac"><i></i>Ne değişti?</button></div>
   </div>
+  <div id="bildir" role="status" hidden></div>
   <div id="sagda">
     <button class="yv" id="barti" aria-label="Yaklaş"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
     <button class="yv" id="beksi" aria-label="Uzaklaş"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
@@ -246,7 +257,7 @@ ul.not li::marker{color:var(--camgobegi)}
   </div>
 </section>
 
-<aside id="panel" class="kapali" aria-label="Bilgi kartı">
+<aside id="panel" tabindex="-1" class="kapali" aria-label="Bilgi kartı">
   <div id="pbas">
     <button id="pgeri" aria-label="Listeye dön" hidden><svg class="i" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></svg></button>
     <div class="u" id="pust"></div>

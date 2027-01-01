@@ -953,7 +953,7 @@
 38.785
 ],
 "konyam": [
-"Konya’da müzede",
+"Konya müzeleri",
 "Konya",
 37.873,
 32.49
@@ -999,6 +999,24 @@
 "Floransa",
 43.775,
 11.253
+],
+"gem": [
+"Büyük Mısır Müzesi",
+"Gize",
+29.994,
+31.119
+],
+"nmec": [
+"Ulusal Mısır Uygarlığı Müzesi",
+"Kahire",
+30.008,
+31.248
+],
+"hatay": [
+"Hatay Arkeoloji Müzesi",
+"Hatay",
+36.217,
+36.137
 ]
 },
 "uyg": [
@@ -1480,7 +1498,7 @@
 "id": "abbasi",
 "ad": "Abbasiler",
 "t0": 750,
-"t1": 1200,
+"t1": 1258,
 "en": 32.9,
 "boy": 45.6,
 "ikon": "sarmal",
