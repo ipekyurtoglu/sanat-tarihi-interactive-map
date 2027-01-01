@@ -142,9 +142,8 @@ function bak(){if(!gorunen.length||K.uzak)return;const o=K.orta,g=Math.min(inner
   let iyi=null,en=-1;for(const e of gorunen){const n=YER[e.yer].n,s=gorunen.filter(x=>YER[x.yer].n.angleTo(n)<.16).length;if(s>en){en=s;iyi=n}}const[la,lo]=enboy(iyi);K.uc(la,lo,clamp(K.G.k,20,34),1300)}
 const simdi=()=>pencere().t,ileri=()=>DURAK.find(t=>t>simdi()+2),geri=()=>[...DURAK].reverse().find(t=>t<simdi()-2);
 $('bsonra').onclick=()=>{dur();const t=ileri();if(t!==undefined)yilaGit(t)};$('bonce').onclick=()=>{dur();const t=geri();if(t!==undefined)yilaGit(t)};
-let oyn=0;function dur(){if(oyn){clearTimeout(oyn);oyn=0}canlandir++;$('oyol').setAttribute('d','M8 5v14l11-7z');$('oynat').setAttribute('aria-label','Zamanı oynat')}
-function adim(){const t=ileri();if(t===undefined)return dur();oyn=1;yilaGit(t,()=>{oyn=setTimeout(adim,2600)})}
-$('oynat').onclick=()=>{if(oyn)return dur();$('oyol').setAttribute('d','M7 5h3.5v14H7zM13.5 5H17v14h-3.5z');$('oynat').setAttribute('aria-label','Durdur');if(ileri()===undefined){kay.value=yil2yer(DURAK[0]);zamanYaz()}adim()};
+// süren zaman geçişini keser
+function dur(){canlandir++}
 
 /* ---------- katmanlar: iklim, sular, yükseklik ---------- */
 let IK=null,CG=null,iAdim=-1,bura=null,tipT=0;const kat={zemin:'',su:false,adlar:false,eser:true};
