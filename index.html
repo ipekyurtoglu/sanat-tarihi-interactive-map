@@ -65,7 +65,7 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.75;str
 #baslik{position:absolute;z-index:3;left:0;right:0;bottom:63px;text-align:center;pointer-events:none;padding:0 20px;font-size:14px;line-height:1.3;color:#ffe3ef;opacity:.72;text-shadow:0 0 6px #0a0928,0 0 12px #0a0928;transition:opacity .4s}
 .gizli{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sus{position:absolute;top:0;width:clamp(112px,17vw,232px);height:auto;overflow:visible;pointer-events:none}.sl{left:0}.sr{right:0;transform:scaleX(-1)}
-.ip{transform-origin:50% 0;transform-box:fill-box;animation:salla 6s ease-in-out infinite alternate}@keyframes salla{from{transform:rotate(-2.200deg)}to{transform:rotate(2.200deg)}}
+.ic{will-change:transform}.ip{transform-origin:50% 0;transform-box:fill-box;animation:salla 6s ease-in-out infinite alternate}@keyframes salla{from{transform:rotate(-2.200deg)}to{transform:rotate(2.200deg)}}
 .tel{stroke:#a34c7d;stroke-width:.8;fill:none;opacity:.7}.c1{fill:#ff8fc2}.c2{fill:#ffdba0}.c3{fill:#c43d86}.sus path:not(.tel){stroke-linejoin:round;stroke-width:1.6}.c1{stroke:#ff8fc2}.c2{stroke:#ffdba0}.c3{stroke:#c43d86}
 #baslik.yok{opacity:0}
 #sagda{position:absolute;z-index:4;right:calc(12px + env(safe-area-inset-right));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
@@ -184,7 +184,8 @@ ul.not li::marker{color:var(--camgobegi)}
 #kutu.sakla{display:none}
 .boy{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0 0 12px 32px;list-style:none;font-size:13.5px;color:var(--yazi2)}.boy li{display:flex;align-items:center;gap:7px;white-space:nowrap}[data-k=sehir][aria-pressed=false]+.boy{display:none}
 .boy i{flex:none;border-radius:50%;box-sizing:border-box}.s3{width:16px;height:16px;background:#ff3d94;border:3px solid #fff;outline:1.5px solid #4a0434}.s2{width:12px;height:12px;background:#ffc24d;border:1.5px solid #4a0434}.s1{width:8px;height:8px;background:#fff;border:1.5px solid #4a0434}
-.sh{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}.sh button{position:absolute;left:9px;top:0;transform:translateY(-50%);pointer-events:auto;white-space:nowrap;text-align:left;font:600 13px/1.15 var(--metin);color:#fff;padding:4px 2px;text-shadow:0 0 2px rgba(38,6,26,.95),0 1px 2px rgba(38,6,26,.9),0 0 5px rgba(38,6,26,.6)}.sh.b3 button{font-size:15px;left:12px}.sh small{display:block;font:500 12px/1.15 var(--sayi);letter-spacing:-.03em}
+#nufus{position:absolute;z-index:3;left:12px;bottom:12px;padding:8px 12px 9px 10px;border-radius:10px;background:var(--cam);-webkit-backdrop-filter:var(--buz);backdrop-filter:var(--buz);box-shadow:var(--cer);font-size:12.5px;line-height:1.3;pointer-events:none}#nufus b{display:block;margin-bottom:4px;font-weight:600;color:var(--yazi2)}#nufus .boy{display:grid;gap:3px;padding:0;font-size:12.5px;color:#fff}#nufus i{justify-self:center}#nufus li{display:grid;grid-template-columns:16px auto}
+.sh{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}.sh button{position:absolute;left:10px;top:0;transform:translateY(-50%);pointer-events:auto;white-space:nowrap;text-align:left;font:600 13px/1.15 var(--metin);color:#fff;padding:4px 2px;text-shadow:0 0 2px rgba(38,6,26,.95),0 1px 2px rgba(38,6,26,.9),0 0 5px rgba(38,6,26,.6)}.sh.b3 button{font-size:15px;left:14px}.sh small{display:block;font:500 12px/1.15 var(--sayi);letter-spacing:-.03em}
 #bkat.dolu{background:var(--camgobegi);color:var(--koyu)}
 #kutu>div{border-radius:10px;padding:8px;pointer-events:auto;min-width:0}
 .kb{display:flex;gap:6px;align-items:center}.kb>button:not(#iac){width:44px;height:44px;border-radius:50%;background:var(--panel2);display:grid;place-items:center;flex:none}.kb>button:disabled{opacity:.35}
@@ -220,7 +221,7 @@ details{border-top:1px solid var(--cizgi);margin-top:12px}summary{list-style:non
 }
 @media (max-width:819px){:root{--buz:blur(14px) saturate(1.45) brightness(.56)}}
 @media (max-width:480px){.yz.ikinci{display:none}}
-@media (max-width:819px){#zaman{transition:opacity .2s}.panelli #zaman,.menulu #zaman{opacity:0;pointer-events:none}.menulu #sagda,.menulu #altta,.menulu #kutu{display:none}
+@media (max-width:819px){#nufus{display:none}#zaman{transition:opacity .2s}.panelli #zaman,.menulu #zaman{opacity:0;pointer-events:none}.menulu #sagda,.menulu #altta,.menulu #kutu{display:none}
   #katmenu{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;max-height:72%;border-radius:14px 14px 0 0;padding:12px 18px calc(16px + env(safe-area-inset-bottom))}.galeri button{height:176px}.gok{top:66px}.sar{gap:0}
   .panelli #sagda,.panelli #altta,.panelli #kutu{display:none}}
 @media (max-height:520px) and (max-width:819px){#panel{max-height:88%}#baslik{display:none}#ray{height:58px}}
@@ -248,8 +249,8 @@ details{border-top:1px solid var(--cizgi);margin-top:12px}summary{list-style:non
     <div class="kbas"><h2>Katmanlar</h2><button id="kkapat" aria-label="Katmanları kapat"><svg class="i" aria-hidden="true"><use href="#i-kapat"/></svg></button></div>
     <div class="zemin" role="group" aria-label="Zemin"><button data-z="" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-dogal"/></svg>Doğal</button><button data-z="iklim" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-iklim"/></svg>İklim</button><button data-z="yuk" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-dag"/></svg>Yükseklik</button></div>
     <button class="anah" data-k="eser" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-eser"/></svg><span>Eserler</span><i></i></button>
-    <button class="anah" data-k="sehir" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-sehir"/></svg><span>Yerleşim yerleri<small>Seçili tarihteki nüfusa göre</small></span><i></i></button>
-    <ul class="boy"><li><i class="s3"></i>1 milyon+</li><li><i class="s2"></i>500 bin+</li><li><i class="s1"></i>100 bin+</li></ul>
+    <button class="anah" data-k="sehir" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-sehir"/></svg><span>Yerleşim yerleri<small>O çağın en kalabalık yerleri</small></span><i></i></button>
+    <ul class="boy"><li><i class="s3"></i><span></span></li><li><i class="s2"></i><span></span></li><li><i class="s1"></i><span></span></li></ul>
     <button class="anah" data-k="adlar" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-ad"/></svg><span>Yer adları<small>Deniz, bölge, nehir, dağ</small></span><i></i></button>
     <button class="anah" data-k="su" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-su"/></svg><span>Akarsuları öne çıkar<small>Yatağı değişen nehirler</small></span><i></i></button>
   </div>
@@ -264,6 +265,7 @@ details{border-top:1px solid var(--cizgi);margin-top:12px}summary{list-style:non
     <button class="yv" id="beksi" aria-label="Uzaklaş"><svg class="i" aria-hidden="true"><use href="#i-eksi"/></svg></button>
     <button class="yv" id="bdunya" aria-label="Bütün dünyayı göster"><svg class="i" aria-hidden="true"><use href="#i-dunya"/></svg></button>
   </div>
+  <div id="nufus" hidden><b>Nüfus</b><ul class="boy"><li><i class="s3"></i><span></span></li><li><i class="s2"></i><span></span></li><li><i class="s1"></i><span></span></li></ul></div>
   <div id="altta">
     <button class="hap" id="bliste"><svg class="i" aria-hidden="true"><use href="#i-liste"/></svg><span id="sayac">Eserler</span></button>
     <button class="hap" id="brota" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-rota"/></svg>Müze rotaları</button>
@@ -303,7 +305,7 @@ details{border-top:1px solid var(--cizgi);margin-top:12px}summary{list-style:non
 
 <script src="three.min.js"></script>
 <script src="modeller.js?v=b5d0f7b7"></script>
-<script src="kure.js?v=d68a64f8"></script>
-<script src="arayuz.js?v=d8a1ffbd"></script>
+<script src="kure.js?v=40e83f48"></script>
+<script src="arayuz.js?v=f7ea35a9"></script>
 </body>
 </html>

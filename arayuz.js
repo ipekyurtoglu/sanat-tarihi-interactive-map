@@ -189,18 +189,18 @@ function katmanSec(o){Object.assign(kat,o);if('zemin' in o)ikBekle=false;if(kat.
   K.yerAc(g=>g.c==='olay'?kat.su:g.c==='irmak'?kat.su||kat.adlar:g.c==='deniz'?kat.su||kat.adlar||kat.zemin==='yuk':kat.adlar||kat.zemin==='yuk',
     g=>g.c==='irmak'&&kat.su||['sira','ova','dag'].includes(g.c)&&kat.zemin==='yuk'?g.k1:g.k2??g.k1);
   for(const b of document.querySelectorAll('[data-z]'))b.setAttribute('aria-pressed',b.dataset.z===kat.zemin);for(const b of document.querySelectorAll('.anah'))b.setAttribute('aria-pressed',!!kat[b.dataset.k]);
-  if(kat.sehir&&!SE)sehirAl();sehirYaz();const ac=!!(kat.zemin||kat.su);$('bkat').classList.toggle('dolu',ac);$('kutu').hidden=!ac;$('kiklim').hidden=kat.zemin!=='iklim';$('kyuk').hidden=kat.zemin!=='yuk';$('ksu').hidden=!kat.su;bura=null;kutuYaz()}
+  if(kat.sehir&&!SE)sehirAl();sehirYaz();$('nufus').hidden=!kat.sehir;const ac=!!(kat.zemin||kat.su);$('bkat').classList.toggle('dolu',ac);$('kutu').hidden=!ac;$('kiklim').hidden=kat.zemin!=='iklim';$('kyuk').hidden=kat.zemin!=='yuk';$('ksu').hidden=!kat.su;bura=null;kutuYaz()}
 /* büyük şehirler */
-let SE=null,seT=null,sehI='';const binYaz=p=>p>=1000?String(Math.round(p/100)/10).replace('.',',')+' milyon':(p>=200?Math.round(p/10)*10:Math.round(p/5)*5)+' bin';
-function sehirAl(){if(seT)return;seT=fetch('sehir.json?v=cfbbca35').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{const H=(x,i,o)=>({id:o+i,adlar:x[0],ad:Array.isArray(x[0])?'':x[0],n:K.yon(x[1],x[2]),la:x[1],lo:x[2]});SE=j.tarih.map((x,i)=>({...H(x,i,'t'),a:x[3]}));sehirYaz()}).catch(()=>{seT=null;katmanSec({sehir:false});bilgi('Yerleşim yerleri yüklenemedi. İnternet bağlantını kontrol et.')})}
+let SE=null,seT=null,sehI='';let CAG=[],boyI='';const sayi=n=>n.toLocaleString('tr',{maximumFractionDigits:1}),binYaz=p=>{if(p>=995)return sayi(Math.round(p/100)/10)+' milyon';if(p>=20)return(p>=200?Math.round(p/10)*10:p>=100?Math.round(p/5)*5:Math.round(p))+' bin';const n=p*1000,u=n>=10000?1000:n>=1000?100:50;return sayi(Math.round(n/u)*u)},esikYaz=p=>(p>=1000?sayi(p/1000)+' milyon':p>=10?p+' bin':sayi(p*1000))+'+';
+function sehirAl(){if(seT)return;seT=fetch('sehir.json?v=fb5b168d').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{const H=(x,i,o)=>({id:o+i,adlar:x[0],ad:Array.isArray(x[0])?'':x[0],n:K.yon(x[1],x[2]),la:x[1],lo:x[2]});CAG=j.cag;SE=j.tarih.map((x,i)=>({...H(x,i,'t'),a:x[3]}));sehirYaz()}).catch(x=>{console.error(x);seT=null;katmanSec({sehir:false});bilgi('Yerleşim yerleri yüklenemedi. İnternet bağlantını kontrol et.')})}
 const ort=q=>(q[1]+(q[2]??q[1]))/2;
 function nufus(a,y){if(y<a[0][0])return y<a[0][0]-25?0:ort(a[0]);const z=a.at(-1);if(y>z[0])return y>z[0]+25?0:ort(z);for(let i=1;i<a.length;i++)if(y<=a[i][0]){const p=a[i-1],q=a[i];return ort(p)+(ort(q)-ort(p))*(y-p[0])/Math.max(1,q[0]-p[0])}return ort(z)}
 const adi=(s,y)=>Array.isArray(s.adlar)?s.adlar.filter(x=>y>=x[0]).at(-1)[1]:s.adlar;
 function sehirYaz(){if(!K)return;if(!kat.sehir||!SE){if(sehI){sehI='';K.sehirler([])}return}const y=pencere().t,i='y'+y;if(i===sehI)return;sehI=i;
-  const l=[];for(const s of SE){const p=nufus(s.a,y);if(p>=99.5)l.push({id:s.id,s,ad:adi(s,y),n:s.n,p,b:p>=995?3:p>=495?2:1})}
-  K.sehirler(l.sort((a,b)=>b.p-a.p))}
+  const c=CAG.filter(q=>y>=q[0]).at(-1),l=[];for(const s of SE){const p=nufus(s.a,y)*1.005;if(p>=c[1])l.push({id:s.id,s,ad:adi(s,y),n:s.n,p:p/1.005,b:p>=c[3]?3:p>=c[2]?2:1})}
+  l.sort((a,b)=>b.p-a.p).forEach((x,i)=>x.sira=i&&x.p===l[i-1].p?l[i-1].sira:i+1);K.sehirler(l);const b=c.slice(1).reverse().map(esikYaz);if(b.join()!==boyI){boyI=b.join();for(const u of document.querySelectorAll('.boy'))[...u.querySelectorAll('span')].forEach((e,i)=>e.textContent=b[i])}}
 function sehirAc(s){dur();birak();acik=null;const o=s.s,y=pencere().t,ar=q=>q[2]>q[1]?`${binYaz(q[1])} – ${binYaz(q[2])}`:binYaz(q[1]);
-  panelAc(`<h2>${esc(s.ad)}</h2><div class="et"><span>${yilYaz(y)}</span></div><p class="tanim">Bu tarihte yaklaşık ${binYaz(s.p)} kişi.</p><details><summary>Yıllara göre tahminler${ik('asagi')}</summary><table class="tablo"><thead><tr><th>Yıl</th><th>Tahmini nüfus</th></tr></thead><tbody>${o.a.filter(q=>q.length<4).map(q=>`<tr><td>${yilYaz(q[0])}</td><td>${ar(q)}</td></tr>`).join('')}</tbody></table><p class="dip">Eski nüfuslar tahmindir; tarihçiler farklı sayılar verir. Aralık varsa haritada ortası kullanıldı.</p>
+  panelAc(`<h2>${esc(s.ad)}</h2><div class="et"><span>${yilYaz(y)}</span><span>${s.sira}. sırada</span></div><p class="tanim">Bu tarihte yaklaşık ${binYaz(s.p)} kişi. Nüfusu tahmin edilebilen yerler içinde dünyanın ${s.sira===1?'en kalabalığı':`${s.sira}. en kalabalığı`}.</p><details><summary>Yıllara göre tahminler${ik('asagi')}</summary><table class="tablo"><thead><tr><th>Yıl</th><th>Tahmini nüfus</th></tr></thead><tbody>${o.a.filter(q=>q.length<4).map(q=>`<tr><td>${yilYaz(q[0])}</td><td>${ar(q)}</td></tr>`).join('')}</tbody></table><p class="dip">Eski nüfuslar tahmindir; tarihçiler farklı sayılar verir. Aralık varsa haritada ortası kullanıldı.</p>
    ${kaynaklar([['https://doi.org/10.1038/sdata.2016.34','Reba, Reitsma ve Seto 2016 (Chandler’ın verisi)'],['https://en.wikipedia.org/wiki/Historical_urban_community_sizes','Tarihçilerin tahminleri, yan yana']])}</details>`,'Yerleşim yeri')}
 function kutuYaz(){sehirYaz();if(CG){const t=pencere().t,n=CG.olay.filter(o=>t>=o[4]&&t<o[5]).length;$('dsay').textContent=n||''}if(kat.zemin!=='iklim'||!IK)return;const t=pencere().t,i=adimBul(t),d=IK.donem[donBul(t)];
   $('iac').children[0].textContent='İklim, '+yilYaz(IK.adim[i]);$('iac').children[1].textContent=d[1];$('ionce').disabled=i<=0;$('isonra').disabled=i>=sonAdim();
@@ -241,6 +241,25 @@ $('brota').onclick=()=>{rota=!rota;rotaDugme();K.rota(rota);if(rota&&!K.uzak){co
 $('bara').onclick=()=>{dur();sekme=sekme==='tarih'?'uyg':sekme;araAc(true)};$('bliste').onclick=()=>{dur();if(yakinYer)return yerAc(gorunen.filter(e=>e.yer===yakinYer),YER[yakinYer].ad);sekme='tarih';araAc(false)};
 $('barti').onclick=()=>K.adim(1.9);$('beksi').onclick=()=>K.adim(1/1.9);$('bdunya').onclick=()=>{kapat();K.dunya()};
 addEventListener('keydown',e=>{if(e.target.matches('input')&&e.key!=='Escape')return;if(dlg.open){if(e.key==='ArrowRight')buyut(bi+1);if(e.key==='ArrowLeft')buyut(bi-1);return}if(e.key==='Escape'){if(!$('katmenu').hidden)menu(false);else kapat()}else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(!panel.classList.contains('kapali')&&pic.querySelector('.gok')){e.preventDefault();galeriGit(e.key==='ArrowRight'?1:-1)}}else if(e.key==='+'||e.key==='=')K.adim(1.7);else if(e.key==='-')K.adim(1/1.7)});
+
+/* ---------- kenardaki kalp ve yıldızlar: dokununca sallanır, çıngırdar ---------- */
+{const sa=$('sahne'),IP=[...document.querySelectorAll('.sus .ip')].map((g,i)=>{const ic=document.createElementNS('http://www.w3.org/2000/svg','g');ic.setAttribute('class','ic');ic.append(...g.childNodes);g.append(ic);const tel=ic.querySelector('.tel');
+  return{ic,tel,x:parseFloat(tel.getAttribute('d').slice(1)),yon:g.closest('.sr')?-1:1,no:i%5,a:0,v:0,son:0,s:[...ic.querySelectorAll('path:not(.tel)')].map(p=>({p,t:p.getAttribute('transform'),f:0,w:0,ic:false}))}});
+ let ses=null,t0=0,calis=false,px=0;
+ const sesAc=()=>{try{ses??=new(window.AudioContext||webkitAudioContext)();if(ses.state==='suspended')ses.resume()}catch{}};for(const o of['pointerdown','pointerup','keydown'])addEventListener(o,sesAc,{passive:true});
+ const NOT=[1568,1760,2093,2349,2637];
+ const cingir=(no,guc,g0=performance.now())=>{if(!ses)return;if(ses.state!=='running'){ses.resume().then(()=>{if(ses.state==='running'&&performance.now()-g0<500)cingir(no,guc,g0)}).catch(()=>{});return}const t=ses.currentTime,f=NOT[no]*(1+(Math.random()-.5)*.012),c=ses.createGain();c.gain.setValueAtTime(0,t);c.gain.linearRampToValueAtTime(.05*guc,t+.004);c.gain.exponentialRampToValueAtTime(.0001,t+.95);c.connect(ses.destination);
+   for(const[k,g,d]of[[1,1,.95],[2.76,.45,.5],[5.4,.2,.22]]){const o=ses.createOscillator(),q=ses.createGain();o.frequency.value=f*k;q.gain.setValueAtTime(g,t);q.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(q).connect(c);o.start(t);o.stop(t+d+.05)}};
+ const kare=t=>{const dt=Math.min(.03,(t-t0)/1000||.016);t0=t;let can=false;for(const i of IP){i.v+=(-62*i.a-1.5*i.v)*dt;i.a+=i.v*dt;let k=Math.abs(i.a)+Math.abs(i.v)*.1>.08;
+   for(const s of i.s){s.w+=(-900*s.f-5.5*s.w)*dt;s.f+=s.w*dt;if(Math.abs(s.f)+Math.abs(s.w)*.03>.15)k=true;else s.f=s.w=0;s.p.setAttribute('transform',s.t+` rotate(${s.f.toFixed(2)})`)}
+   if(!k)i.a=i.v=0;else can=true;i.ic.setAttribute('transform',`rotate(${i.a.toFixed(3)} ${i.x} 0)`)}
+  if(can)requestAnimationFrame(kare);else calis=false};
+ const vur=(i,s,dx)=>{const n=performance.now();if(n-i.son<70)return;i.son=n;const y=(Math.sign(dx)||(Math.random()<.5?-1:1)),g=Math.min(1,.45+Math.abs(dx)/30);cingir(i.no,g);navigator.vibrate?.(8);if(sakin)return;
+   i.v-=y*i.yon*(38+70*g);for(const q of i.s)q.w+=y*(q===s?1:.55)*(380+420*g);if(!calis){calis=true;t0=performance.now();requestAnimationFrame(kare)}};
+ const bak=e=>{const x=e.clientX,y=e.clientY,dx=e.type==='pointerdown'?0:x-px;px=x;if(y>320||x>sa.clientWidth*.2+60&&x<sa.clientWidth*.8-60)return;if(e.target.closest?.('button,#kutu,#katmenu,#panel')||!K?.bos(x-sa.getBoundingClientRect().left,y))return;const pay=e.pointerType==='touch'?18:8;
+   for(const i of IP){let d=false;for(const s of i.s){const r=s.p.getBoundingClientRect(),h=Math.hypot(x-(r.left+r.width/2),y-(r.top+r.height/2))<r.width/2+pay;if(h&&(!s.ic||e.type==='pointerdown')){vur(i,s,dx);d=true}s.ic=h}
+    const r=i.tel.getBoundingClientRect(),h=!d&&Math.abs(x-(r.left+r.width/2))<4+r.width/2&&y<r.bottom;if(h&&!i.ic2)vur(i,null,dx);i.ic2=h}};
+ sa.addEventListener('pointermove',bak,{passive:true});sa.addEventListener('pointerdown',bak,{passive:true})}
 
 /* ---------- başlangıç ---------- */
 function tikla(es,yer){dur();if(es.length===1)return eserAc(es[0],{liste:[...gorunen].sort((a,b)=>a.t0-b.t0)});const y=YER[yer];if(K.G.k>K.YAY*.8)return yerAc(es,y.ad);K.uc(y.la,y.lo,clamp(270-es.length*5,175,245),1300)}
