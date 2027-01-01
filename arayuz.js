@@ -1,6 +1,7 @@
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ik=n=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const sakin=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- zaman ekseni ---------- */
@@ -37,31 +38,32 @@ function panelAc(ic,ust,o={}){pic.innerHTML=ic;if(!o.yerinde)pic.scrollTop=0;$('
 let acan=null,klavye=false;
 addEventListener('keydown',()=>klavye=true,true);addEventListener('pointerdown',()=>klavye=false,true);
 function olc(){document.documentElement.style.setProperty('--zh',$('zaman').offsetHeight+'px');const g=innerWidth>=820,a=!panel.classList.contains('kapali');
-  K?.kaydirma(g&&a?218:0,!g&&a?Math.max(0,panel.offsetHeight-$('zaman').offsetHeight)/2+10:0)}
-function kapat(){if(panel.classList.contains('kapali'))return;const od=panel.contains(document.activeElement);panel.classList.add('kapali');$('zaman').inert=false;if(od&&klavye){(acan?.isConnected?acan:$('bara')).focus({preventScroll:true})}acan=null;document.body.classList.remove('panelli');acik=null;if(secili){secili=null;K.sec(null)}olc();adres('')}
+  K?.kaydirma(g&&a?(panel.offsetWidth+16)/2:0,!g&&a?Math.max(0,panel.offsetHeight-$('zaman').offsetHeight)/2+10:0)}
+function kapat(){if(panel.classList.contains('kapali'))return;const od=panel.contains(document.activeElement);panel.classList.add('kapali');panel.classList.remove('tam');$('zaman').inert=false;if(od&&klavye){(acan?.isConnected?acan:$('bara')).focus({preventScroll:true})}acan=null;document.body.classList.remove('panelli');acik=null;if(secili){secili=null;K.sec(null)}olc();adres('')}
 function genislet(){panel.classList.remove('mini');olc()}
 pic.addEventListener('click',e=>{if(panel.classList.contains('mini')&&innerWidth<820){e.preventDefault();e.stopImmediatePropagation();genislet()}},true);
 const panelAcik=()=>!panel.classList.contains('kapali');
 function adres(id){try{history.replaceState(null,'',id?'#'+id:location.pathname+location.search)}catch{}}
-const satir=e=>`<li><button data-e="${esc(e.id)}"><i class="k" style="${kucuk(e.k,58)}">${e.k<0?'★':''}</i><div><b>${e.final?'★ ':''}${esc(e.ad)}</b><span>${esc(e.tarih)} · ${esc(e.uyg)}</span></div></button></li>`;
+const satir=e=>`<li><button data-e="${esc(e.id)}"><i class="k" style="${kucuk(e.k,58)}">${e.k<0?ik('eser'):''}</i><div><b>${esc(e.ad)}${e.final?` <span class="fin">${ik('yildiz')}</span>`:''}</b><span>${esc(e.tarih)} · ${esc(e.uyg)}</span></div></button></li>`;
 const uySatir=u=>`<li><button data-u="${esc(u.id)}"><div><b>${esc(u.ad)}</b><span>${esc(aralik(u))} · ${esc(u.ozet)}</span></div></button></li>`;
 const aralik=u=>u.t1<=0?`MÖ ${nokta(-u.t0)}–${nokta(-u.t1)}`:u.t0<0?`MÖ ${nokta(-u.t0)} – MS ${u.t1}`:`${u.t0}–${u.t1}`;
 const liste=l=>`<ul class="liste">${l.map(satir).join('')}</ul>`;
 const modDugme=()=>ozet?'<button class="ana a2" data-mod="1">Detaylı anlatımı aç</button>':'';
 
-const OK='<svg class="i" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg>';
+const koor=y=>`${Math.abs(y.la).toFixed(2).replace('.',',')}° ${y.la<0?'G':'K'}  ${Math.abs(y.lo).toFixed(2).replace('.',',')}° ${y.lo<0?'B':'D'}`;
+
 function eserKart(e,o={}){
   const y=YER[e.yer],ms=e.muze.map(m=>MUZE[m]),tasindi=!!(e._geldi||e._via||ms.some(m=>m.n.angleTo(y.n)>=.0035&&!e.oksuz));
   const im=ozet?e.img.slice(0,1):e.img,gor=im.map(([n,w,h],i)=>`<button data-g="${i}" class="${im.length===1?'tek':''}" aria-label="Görseli büyüt"><img ${kaynak(n)} width="${w}" height="${h}" alt="${esc(e.ad)}${i?', görsel '+(i+1):''}" ${i?'loading="lazy"':''}></button>`).join('');
   const sat=[`<div><span>Dönem</span><b>${esc(e.tarih)}</b></div>`,`<div><span>Medeniyet</span><b>${esc(e.uyg)}</b></div>`];
   if(e._geldi)sat.push(`<button data-git="geldi"><span>Geldiği yer</span><b>${esc(e._geldi.ad)}</b></button>`);
-  sat.push(`<button data-git="yer"><span>${e.oksuz?'İlişkili yer':tasindi&&!e._geldi?'Çıktığı yer':'Yeri'}</span><b>${esc(y.ad)}</b></button>`);
+  sat.push(`<button data-git="yer"><span>${e.oksuz?'İlişkili yer':tasindi&&!e._geldi?'Çıktığı yer':'Yeri'}</span><b>${esc(y.ad)}${e.oksuz||ozet?'':`<small class="koor">${koor(y)}</small>`}</b></button>`);
   if(!ozet&&IK){const k=IK.kod[IK.eser[e.id]],t=IK.tip[k];if(t)sat.push(`<button data-git="iklim"><span>O günkü iklim</span><b><i class="renk" style="background:${t[2]}"></i> ${esc(t[0])} (${k})</b></button>`)}
   for(const m of ms)sat.push(`<button data-git="m:${esc(m.id)}"><span>Şu an</span><b>${e.mnot?esc(e.mnot)+': ':''}${esc(m.ad)}, ${esc(m.sehir)}</b></button>`);
-  const hoca=e.hoca?`<div class="hoca"><h3>Hocanın Önemsediği Noktalar</h3>${(ozet?e.hoca.slice(0,1):e.hoca).map(s=>`<p>${esc(s)}</p>`).join('')}${e.final&&!e.hoca.some(x=>/finalde/.test(x))?'<p>★ Geçmiş finalde de çıktı.</p>':''}</div>`:'';
+  const hoca=e.hoca?`<div class="hoca"><h3>Hocanın Önemsediği Noktalar</h3>${(ozet?e.hoca.slice(0,1):e.hoca).map(s=>`<p>${esc(s)}</p>`).join('')}${e.final&&!e.hoca.some(x=>/finalde/.test(x))?'<p>Geçmiş finalde de çıktı.</p>':''}</div>`:'';
   const yol=tasindi||e.hik?`<div class="yolcu"><h3>${tasindi?'Eserin yolculuğu':'Başına gelenler'}</h3>${e.hik?`${e.hik[0]?`<p>${esc(e.hik[0])}</p>`:''}${e.hik[1]&&!ozet?`<p><small>Ek bilgi, derste geçmedi: ${esc(e.hik[1])}</small></p>`:''}`:''}${tasindi?'<button class="ana" data-git="yol">Rotayı küre üzerinde göster</button>':''}</div>`:'';
-  const et=[e.final?'<span class="y">★ Finalde çıktı</span>':'',e.hoca&&!e.final?'<span class="y">Hoca vurguladı</span>':''].join('');
-  panelAc(`<h2>${esc(e.ad)}</h2>${et?`<div class="et">${et}</div>`:''}${gor?`<div class="gsar"><div class="galeri">${gor}</div>${im.length>1?`<button class="gok g0" data-ok="-1" aria-label="Önceki görsel" hidden>${OK.replace('m9.5 5 7 7-7 7','m14.5 5-7 7 7 7')}</button><button class="gok g1" data-ok="1" aria-label="Sonraki görsel">${OK}</button>`:''}</div>`:''}<p class="tanim">${esc(e.kisa)}</p><div class="bilgi">${sat.join('')}</div>
+  const et=[e.final?`<span class="y">${ik('yildiz')}Finalde çıktı</span>`:'',e.hoca&&!e.final?`<span class="y">${ik('hoca')}Hoca vurguladı</span>`:''].join('');
+  panelAc(`<h2>${esc(e.ad)}</h2>${et?`<div class="et">${et}</div>`:''}${gor?`<div class="gsar"><div class="galeri">${gor}</div>${im.length>1?`<button class="gok g0" data-ok="-1" aria-label="Önceki görsel" hidden>${ik('sol')}</button><button class="gok g1" data-ok="1" aria-label="Sonraki görsel">${ik('sag')}</button>`:''}</div>`:''}<p class="tanim">${esc(e.kisa)}</p><div class="bilgi">${sat.join('')}</div>
    ${ozet?'':hoca+yol+(e.b.length?`<h3>Derste ve slaytlarda</h3><ul class="not">${e.b.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:'')}
    ${ozet?(tasindi?'<button class="ana" data-git="yol" style="margin-bottom:8px">Müze rotasını göster</button>':''):''}
    ${!ozet&&e.emin?`<p class="dip">${esc(e.emin)}</p>`:''}${!ozet&&e.slayt?'<p class="dip">Slaytlardan eklendi; derste üstünde durulmadı ya da ders kaydı yok.</p>':''}${modDugme()}`,
@@ -92,7 +94,7 @@ const sade=s=>s.replace(/[.,;:()"“”/–-]+/g,' ').toLocaleLowerCase('tr').no
 let sekme='tarih',aranan='';
 function araAc(odak,o={}){if(!o.tut)aranan='';birak();acik=()=>{aranan=son;sekme=sk;araAc(false,{tut:1})};let son=aranan,sk=sekme;
   const S=[['tarih','Bu dönem'],['uyg','Medeniyetler'],['hoca','Hocanın vurguları'],['final','Finalde çıkanlar'],['muze','Müzeler'],['cog','İklim ve coğrafya'],['hepsi','Bütün eserler']];
-  panelAc(`<input id="ara" type="search" placeholder="Eser, medeniyet, şehir ya da müze" aria-label="Ara" autocomplete="off"><div class="cip">${S.map(([k,a])=>`<button data-s="${k}" aria-pressed="${k===sekme}">${a}</button>`).join('')}</div><div id="sonuc"></div>`,'Bütün konular');
+  if(odak)panel.classList.add('tam');panelAc(`<input id="ara" type="search" placeholder="Eser, medeniyet, şehir ya da müze" aria-label="Ara" autocomplete="off"><div class="cip">${S.map(([k,a])=>`<button data-s="${k}" aria-pressed="${k===sekme}">${a}</button>`).join('')}</div><div id="sonuc"></div>`,'Bütün konular');
   $('ara').value=aranan;
   const yaz=()=>{son=aranan=$('ara').value;sk=sekme;const q=sade(son).trim(),p=q.split(/\s+/);let h='';
     if(q){const u=UYG.filter(u=>p.every(x=>u.dizin.includes(x))).sort((a,b)=>p.every(x=>sade(b.ad).includes(x))-p.every(x=>sade(a.ad).includes(x))),ck=CG&&IK?[...IK.donem.map((d,i)=>[sade(d.slice(1,4).join(' ')),()=>donSatir(d,i)]),...CG.olay.map(o=>[sade(o[1]+' '+o[7]),()=>olSatir(o)])].filter(c=>p.every(x=>c[0].includes(x))):[],l=ESER.filter(e=>p.every(x=>e.dizin.includes(x))).sort((a,b)=>p.every(x=>sade(b.ad).includes(x))-p.every(x=>sade(a.ad).includes(x)));sira=l;
@@ -124,7 +126,7 @@ function komsu(n){if(!secili||!sira.length)return;eserAc(sira[(sira.indexOf(seci
 $('ponce').onclick=()=>komsu(-1);$('psonra').onclick=()=>komsu(1);$('pkapat').onclick=kapat;$('pgeri').onclick=()=>{const f=donus;f?.()};
 {let y0=null;const b=$('pbas');b.addEventListener('pointerdown',e=>{if(e.target.closest('button')||innerWidth>=820)return;y0=e.clientY;b.setPointerCapture(e.pointerId);panel.style.transition='none'});
  b.addEventListener('pointermove',e=>{if(y0!==null)panel.style.transform=`translateY(${Math.max(0,e.clientY-y0)}px)`});
- const bit=e=>{if(y0===null)return;const d=e.clientY-y0;y0=null;panel.style.transition=panel.style.transform='';if(d>(panel.classList.contains('mini')?40:70))kapat();else if(Math.abs(d)<8||d<-20)genislet()};b.addEventListener('pointerup',bit);b.addEventListener('pointercancel',bit)}
+ const bit=e=>{if(y0===null)return;const d=e.clientY-y0;y0=null;panel.style.transition=panel.style.transform='';const tam=panel.classList.contains('tam');if(d>(panel.classList.contains('mini')?40:70)){if(tam&&d<260){panel.classList.remove('tam');olc()}else kapat()}else if(panel.classList.contains('mini')){if(Math.abs(d)<8||d<-20)genislet()}else if(Math.abs(d)<8||d<-20){panel.classList.toggle('tam',d<-20||!tam);olc()}};b.addEventListener('pointerup',bit);b.addEventListener('pointercancel',bit)}
 
 /* ---------- özet / detaylı ---------- */
 function modSec(o){ozet=o;try{localStorage.setItem('mod',o?'ozet':'detay')}catch{}$('mozet').setAttribute('aria-pressed',o);$('mdetay').setAttribute('aria-pressed',!o);if(acik&&!panel.classList.contains('kapali')&&!pic.querySelector('#ara'))acik()}
@@ -171,7 +173,7 @@ $('bsonra').onclick=()=>{const t=ileri();dur();if(t!==undefined)yilaGit(t)};$('b
 function dur(){canlandir++;gidilen=null}
 
 /* ---------- katmanlar: iklim, sular, yükseklik ---------- */
-let IK=null,CG=null,iAdim=-1,bura=null,tipT=0;const kat={zemin:'',su:false,adlar:false,eser:true};
+let IK=null,CG=null,iAdim=-1,bura=null,tipT=0;const kat={zemin:'',su:false,adlar:true,eser:true};
 const imza=(n,d=1)=>(n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(d).replace('.',',');
 const adimBul=t=>{let j=0;IK.adim.forEach((a,i)=>{if(Math.abs(a-t)<Math.abs(IK.adim[j]-t))j=i});return j};
 const sonAdim=()=>IK.adim.indexOf(1900);
@@ -184,10 +186,11 @@ const olSatir=o=>`<li><button data-o="${o[0]}"><div><b>${esc(o[1])}</b><span>${o
 const kaynaklar=l=>l.length?`<h3>Kaynak</h3><ul class="kaynak">${l.map(([u,a])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a></li>`).join('')}</ul>`:'';
 let ikBekle=false;const bilgi=m=>{const b=$('bildir');b.textContent=m;b.hidden=false;clearTimeout(bilgi.z);bilgi.z=setTimeout(()=>b.hidden=true,4000)};
 function katmanSec(o){Object.assign(kat,o);if('zemin' in o)ikBekle=false;if(kat.zemin==='iklim'&&!IK){kat.zemin='';ikBekle=true;bilgi('İklim bilgisi yükleniyor…')}K.katman({...kat});
-  K.yerAc(g=>g.c==='olay'?kat.su:g.c==='irmak'?kat.su||kat.adlar:g.c==='deniz'?kat.su||kat.adlar||kat.zemin==='yuk':kat.adlar||kat.zemin==='yuk');
+  K.yerAc(g=>g.c==='olay'?kat.su:g.c==='irmak'?kat.su||kat.adlar:g.c==='deniz'?kat.su||kat.adlar||kat.zemin==='yuk':kat.adlar||kat.zemin==='yuk',
+    g=>g.c==='irmak'&&kat.su||['sira','ova','dag'].includes(g.c)&&kat.zemin==='yuk'?g.k1:g.k2??g.k1);
   for(const b of document.querySelectorAll('[data-z]'))b.setAttribute('aria-pressed',b.dataset.z===kat.zemin);for(const b of document.querySelectorAll('.anah'))b.setAttribute('aria-pressed',!!kat[b.dataset.k]);
   const ac=!!(kat.zemin||kat.su);$('bkat').classList.toggle('dolu',ac);$('kutu').hidden=!ac;$('kiklim').hidden=kat.zemin!=='iklim';$('kyuk').hidden=kat.zemin!=='yuk';$('ksu').hidden=!kat.su;bura=null;kutuYaz()}
-function kutuYaz(){if(kat.zemin!=='iklim'||!IK)return;const t=pencere().t,i=adimBul(t),d=IK.donem[donBul(t)];
+function kutuYaz(){if(CG){const t=pencere().t,n=CG.olay.filter(o=>t>=o[4]&&t<o[5]).length;$('dsay').textContent=n||''}if(kat.zemin!=='iklim'||!IK)return;const t=pencere().t,i=adimBul(t),d=IK.donem[donBul(t)];
   $('iac').children[0].textContent='İklim, '+yilYaz(IK.adim[i]);$('iac').children[1].textContent=d[1];$('ionce').disabled=i<=0;$('isonra').disabled=i>=sonAdim();
   if(i!==iAdim){iAdim=i;K.iklimAdim(i,h=>{const once=iHata;iHata=!!h;if(h){iAdim=-1;$('ilej').textContent='İklim haritası yüklenemedi. Başka bir tarih dene ya da sayfayı yenile.'}else{tipYaz();if(acik&&panelAcik()&&pic.querySelector('[data-kal]')&&pic.querySelector('.tipler')){const y=pic.scrollTop;acik();pic.scrollTop=y}}if(once!==iHata)K.katman({...kat,zemin:iHata?'':kat.zemin})})}}
 function gorunenTip(){return[...K.gorus()].filter(([k])=>k).sort((a,b)=>b[1]-a[1])}
@@ -199,7 +202,7 @@ function iklimAc(o={}){birak();const t=pencere().t,i=adimBul(t),dn=donBul(t),d=I
   const tipler=(K.uzak?[...new Set(Object.values(IK.eser))].map(k=>[k]):gorunenTip()).slice(0,12);
   panelAc(`<div data-kal></div><h2>${esc(d[1])}</h2><div class="et"><span>${donAralik(dn)}</span></div><p class="tanim">${esc(d[2])}</p>
    <div class="yolcu"><h3>Tarihle bağı</h3><p>${esc(d[3])}</p></div>${d[5]?`<p class="dip">${esc(d[5])}</p>`:''}
-   <div class="kb" style="margin:4px 0 10px"><button data-ad="-1" aria-label="200 yıl geri" ${i?'':'disabled'}><svg class="i" viewBox="0 0 24 24"><path d="m14.500 5-7 7 7 7"/></svg></button><b style="flex:1;text-align:center">Harita adımı: ${yilYaz(IK.adim[i])}</b><button data-ad="1" aria-label="200 yıl ileri" ${i<sonAdim()?'':'disabled'}><svg class="i" viewBox="0 0 24 24"><path d="m9.500 5 7 7-7 7"/></svg></button></div>
+   <div class="kb" style="margin:4px 0 10px"><button data-ad="-1" aria-label="200 yıl geri" ${i?'':'disabled'}>${ik('sol')}</button><b style="flex:1;text-align:center">Harita adımı: ${yilYaz(IK.adim[i])}</b><button data-ad="1" aria-label="200 yıl ileri" ${i<sonAdim()?'':'disabled'}>${ik('sag')}</button></div>
    <table class="tablo"><thead><tr><th>1900’e göre</th><th>Sıcaklık</th><th>Yağış</th></tr></thead><tbody>${IK.bolge.map((b,j)=>`<tr><td>${esc(b)}</td><td>${imza(s[j][0]-n[j][0])} °C</td><td>${n[j][1]<15?'çok az':(x=>(x>0?'+':x<0?'−':'')+'%'+Math.abs(x))(Math.round((s[j][1]/n[j][1]-1)*100))}</td></tr>`).join('')}</tbody></table>
    ${ozet?modDugme():`<h3>Haritadaki iklimler</h3><ul class="tipler">${tipler.map(([k])=>{const c=IK.kod[k],q=IK.tip[c];return q?`<li><i class="renk" style="background:${q[2]}"></i><div><b>${c}: ${esc(q[0])}</b>${esc(q[1])}</div></li>`:''}).join('')}</ul>
    <h3>Bu harita nasıl yapıldı?</h3><ul class="not"><li>MÖ 20.000’den bugüne aylık sıcaklık ve yağışını 100 yıllık adımlarla veren CHELSA-TraCE21k modelinden 200 yılda bir alındı, Köppen-Geiger sınıfları hesaplandı.</li><li>Günümüz adımı, yayımlanmış bugünkü Köppen-Geiger haritasıyla bu bölgede %${IK.dogru} aynı çıktı.</li><li>Bu bir model. Kısa kuraklıkları kaçırıyor, Yeşil Sahra’yı olduğundan kuru gösteriyor. Yukarıdaki özet kazı, göl ve ağaç halkası bulgularına dayanıyor.</li></ul>`}
@@ -210,8 +213,9 @@ function olayAc(o,a={}){birak();const t=pencere().t;if(o[10]!=null&&(t<o[4]||t>o
   if(!a.kal)K.uc(o[2],o[3],{milet:150,efes:190,troya:200,pella:120,ravenna:130,ahramat:130,fayum:110,vezuv:110,thera:110,marmara:70}[o[0]]||(['iskandinav','megacad','karadeniz','korfezkara','dogger','uzboy','howar'].includes(o[0])?17:46),1300)}
 function notAc(ad,alt,m){dur();birak();acik=null;panelAc(`<h2>${esc(ad)}</h2><div class="et"><span>${esc(alt)}</span></div><p class="tanim">${esc(m)}</p>`,'Yer şekilleri')}
 function farkAc(){birak();const t=pencere().t,a=CG.olay.filter(o=>t>=o[4]&&t<o[5]),b=CG.olay.filter(o=>!a.includes(o));acik=()=>farkAc();
-  panelAc(`<div data-kal></div><h2>${yilYaz(t)}: ne farklı?</h2>${a.length?`<ul class="liste">${a.map(olSatir).join('')}</ul>`:'<p class="dip">Bu tarihte işaretli bir fark yok.</p>'}<h3>Başka tarihlerde</h3><ul class="liste">${b.map(olSatir).join('')}</ul>`,'Nehirler, kıyılar, buzlar')}
-function menu(a){$('katmenu').hidden=!a;$('bkat').setAttribute('aria-expanded',a);$('kutu').classList.toggle('sakla',a)}
+  panelAc(`<div data-kal></div><h2>${yilYaz(t)}: ne farklı?</h2>${a.length?`<ul class="liste">${a.map(olSatir).join('')}</ul>`:'<p class="dip">Bu tarihte işaretli bir fark yok.</p>'}<details><summary>Başka tarihlerde${ik('asagi')}</summary><ul class="liste">${b.map(olSatir).join('')}</ul></details>`,'Nehirler, kıyılar, buzlar')}
+$('idar').onclick=()=>{const d=$('kiklim').classList.toggle('dar');$('idar').setAttribute('aria-expanded',!d)};$('kkapat').onclick=()=>menu(false);
+function menu(a){$('katmenu').hidden=!a;document.body.classList.toggle('menulu',a);$('bkat').setAttribute('aria-expanded',a);$('kutu').classList.toggle('sakla',a)}
 $('bkat').onclick=()=>{const a=$('katmenu').hidden;if(a&&innerWidth<820&&panelAcik())kapat();menu(a)};
 $('katmenu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.z!==undefined)katmanSec({zemin:b.dataset.z});else if(b.dataset.k)katmanSec({[b.dataset.k]:!kat[b.dataset.k]})});
 function adimGit(n){dur();const i=clamp(adimBul(pencere().t)+n,0,sonAdim());yilKoy(Math.min(1940,IK.adim[i]));zamanYaz();if(pic.querySelector('[data-kal]')&&acik&&!panel.classList.contains('kapali'))acik()}
@@ -247,9 +251,9 @@ else{try{K=Kure($('kure'),$('kat'),{tikla,uygarlik:u=>{dur();uyAc(u)},muze:s=>{d
   for(const t of[-10000,-2000,-600,1,600,1200,1500]){const s=document.createElement('span');s.className='yz';s.style.left=`calc(14px + (100% - 28px)*${yil2yer(t)})`;if(t===-2000||t===1200)s.classList.add('ikinci');s.textContent=t===1?'0':t===-10000?'MÖ 10 bin':yilYaz(t);$('ray').append(s)}
   K.uygarliklar(UYG);zamanYaz();$('yukle').hidden=true;window._kure=Object.assign(K,{yil:t=>{yilKoy(t);zamanYaz()},katmanSec,menu,kapat});
   al('cografya.json').then(c=>{CG=c;K.kiyilar(c.kiyi);
-    K.yerler([...c.olay.map(o=>({c:'olay',id:o[0],sim:'•',ad:o[1],la:o[2],lo:o[3],t0:o[4],t1:o[5],k0:['milet','efes','troya','ahramat','kanopos','pella','fayum','marmara','delta2'].includes(o[0])?34:10,tik:()=>{dur();olayAc(o)}})),
-     ...c.deniz.map((d,i)=>({c:'deniz',ad:d[0],la:d[1],lo:d[2],t0:d[3]??-1e6,k0:i<8?8:22,k1:150})),...c.sira.map(d=>({c:'sira',ad:d[0],la:d[1],lo:d[2],k0:10,k1:130,tik:d[3]&&(()=>notAc(d[0],'Sıradağ',d[3]))})),
-     ...c.dag.map(d=>({c:'dag',sim:'▲',ad:d[0],alt:nokta(d[1])+' m',la:d[2],lo:d[3],k0:20,tik:d[4]&&(()=>notAc(d[0],nokta(d[1])+' metre',d[4]))})),...c.ova.map(d=>({c:'ova',ad:d[0],la:d[1],lo:d[2],k0:11,k1:110,tik:d[3]&&(()=>notAc(d[0],'Yer şekli',d[3]))})),...c.irmak.map(d=>({c:'irmak',ad:d[0],la:d[1],lo:d[2],k0:15}))]);katmanSec({})}).catch(()=>{});
+    K.yerler([...c.olay.map(o=>({c:'olay',id:o[0],sim:' ',ad:o[1],la:o[2],lo:o[3],t0:o[4],t1:o[5],k0:['milet','efes','troya','ahramat','kanopos','pella','fayum','marmara','delta2'].includes(o[0])?34:10,tik:()=>{dur();olayAc(o)}})),
+     ...(dz=>{const s=c.deniz.map(dz),b=[['Anadolu',39,33.5],['Mısır',26,28.5],['Mezopotamya',32.6,45],['Avrupa',49.5,13],['Orta Asya',46,68],['Kuzey Afrika',23,4],['İran',31.5,58],['Arabistan',21.5,47.5]].map(d=>({c:'bolge',ad:d[0],la:d[1],lo:d[2],k0:0,k1:10}));return[s[0],b[0],s[1],...b.slice(1),...s.slice(2)]})((d,i)=>({c:'deniz',ad:d[0],la:d[1],lo:d[2],t0:d[3]??-1e6,k0:[0,1,3,4,7].includes(i)?0:i<8?16:28,k1:150})),...[['Hint Okyanusu',9,66]].map(d=>({c:'deniz',ad:d[0],la:d[1],lo:d[2],k0:0,k1:60})),...c.sira.map(d=>({c:'sira',ad:d[0],la:d[1],lo:d[2],k0:10,k1:130,k2:30,tik:d[3]&&(()=>notAc(d[0],'Sıradağ',d[3]))})),
+     ...c.dag.map(d=>({c:'dag',sim:' ',ad:d[0],alt:nokta(d[1])+' m',la:d[2],lo:d[3],k0:28,tik:d[4]&&(()=>notAc(d[0],nokta(d[1])+' metre',d[4]))})),...c.ova.map(d=>({c:'ova',ad:d[0],la:d[1],lo:d[2],k0:17,k1:110,k2:28,tik:d[3]&&(()=>notAc(d[0],'Yer şekli',d[3]))})),...c.irmak.map(d=>({c:'irmak',ad:d[0],la:d[1],lo:d[2],k0:['Nil','Fırat','Dicle','Tuna'].includes(d[0])?10:18,k1:1e9,k2:36}))]);katmanSec({})}).catch(()=>{});
   al('iklim.json').then(i=>{IK=i;K.palet(i.kod.map(k=>i.tip[k]?.[2]||'#888888'));if(ikBekle)katmanSec({zemin:'iklim'});if(secili&&acik&&panelAcik()){const y=pic.scrollTop;acik();pic.scrollTop=y}}).catch(()=>{if(ikBekle)bilgi('İklim bilgisi yüklenemedi. Sayfayı yenile.')});
   al('bitki.json').then(K.bitki).catch(()=>{});al('nehir.json').then(K.nehirKur).catch(()=>{});
   let ilkAdres=true;const git=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}const e=ESER.find(x=>x.id===h);if(!e&&secili&&!ilkAdres)kapat();ilkAdres=false;if(e&&e!==secili){dur();eserAc(e)}};git();addEventListener('hashchange',git);
