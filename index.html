@@ -182,10 +182,8 @@ ul.not li::marker{color:var(--camgobegi)}
 .anah[aria-pressed=true] i{background:var(--camgobegi)}.anah[aria-pressed=true] i::after{transform:translateX(18px)}
 #kutu{position:absolute;z-index:4;left:12px;right:12px;top:calc(64px + env(safe-area-inset-top));max-width:440px;display:grid;gap:8px;cursor:default;pointer-events:none}
 #kutu.sakla{display:none}
-.ikili{display:flex;gap:4px;padding:3px;border-radius:9px;background:rgba(20,0,14,.28)}.ikili button{flex:1;min-height:38px;border-radius:7px;font-weight:600;font-size:15px;color:var(--yazi2)}.ikili button[aria-pressed=true]{background:var(--camgobegi);color:var(--koyu)}
-.boylar{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:4px}.boylar button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-size:13.5px;font-weight:550;white-space:nowrap}.boylar b{font:400 12.5px/1 var(--sayi);color:var(--yazi2)}.boylar button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
-.boylar i{flex:none;border-radius:50%;box-sizing:border-box}.s3{width:16px;height:16px;background:#ff3d94;border:3px solid #fff;outline:1.5px solid #4a0434}.s2{width:12px;height:12px;background:#ffc24d;border:1.5px solid #4a0434}.s1{width:8px;height:8px;background:#fff;border:1.5px solid #4a0434}
-#syok{margin:4px 6px 4px;font-size:14px;line-height:1.35;color:var(--yazi2)}
+.boy{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0 0 12px 32px;list-style:none;font-size:13.5px;color:var(--yazi2)}.boy li{display:flex;align-items:center;gap:7px;white-space:nowrap}[data-k=sehir][aria-pressed=false]+.boy{display:none}
+.boy i{flex:none;border-radius:50%;box-sizing:border-box}.s3{width:16px;height:16px;background:#ff3d94;border:3px solid #fff;outline:1.5px solid #4a0434}.s2{width:12px;height:12px;background:#ffc24d;border:1.5px solid #4a0434}.s1{width:8px;height:8px;background:#fff;border:1.5px solid #4a0434}
 .sh{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}.sh button{position:absolute;left:9px;top:0;transform:translateY(-50%);pointer-events:auto;white-space:nowrap;text-align:left;font:600 13px/1.15 var(--metin);color:#fff;padding:4px 2px;text-shadow:0 0 2px rgba(38,6,26,.95),0 1px 2px rgba(38,6,26,.9),0 0 5px rgba(38,6,26,.6)}.sh.b3 button{font-size:15px;left:12px}.sh small{display:block;font:500 12px/1.15 var(--sayi);letter-spacing:-.03em}
 #bkat.dolu{background:var(--camgobegi);color:var(--koyu)}
 #kutu>div{border-radius:10px;padding:8px;pointer-events:auto;min-width:0}
@@ -221,9 +219,9 @@ details{border-top:1px solid var(--cizgi);margin-top:12px}summary{list-style:non
   .panelli #ust,.panelli #altta,.panelli #sagda{margin-right:calc(var(--pw) + 16px)}
 }
 @media (max-width:819px){:root{--buz:blur(14px) saturate(1.45) brightness(.56)}}
-@media (max-width:480px){.boylar button{font-size:12.5px;gap:5px}.boylar b{font-size:12px}.yz.ikinci{display:none}}
+@media (max-width:480px){.yz.ikinci{display:none}}
 @media (max-width:819px){#zaman{transition:opacity .2s}.panelli #zaman,.menulu #zaman{opacity:0;pointer-events:none}.menulu #sagda,.menulu #altta,.menulu #kutu{display:none}
-  #katmenu{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;max-height:60%;border-radius:14px 14px 0 0;padding:12px 18px calc(16px + env(safe-area-inset-bottom))}.galeri button{height:176px}.gok{top:66px}.sar{gap:0}
+  #katmenu{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;max-height:72%;border-radius:14px 14px 0 0;padding:12px 18px calc(16px + env(safe-area-inset-bottom))}.galeri button{height:176px}.gok{top:66px}.sar{gap:0}
   .panelli #sagda,.panelli #altta,.panelli #kutu{display:none}}
 @media (max-height:520px) and (max-width:819px){#panel{max-height:88%}#baslik{display:none}#ray{height:58px}}
 @media (max-height:520px){#baslik{display:none}#ray{height:58px}#sagda{top:calc(62px + env(safe-area-inset-top));transform:none;gap:5px}#sagda .yv{width:40px;height:40px}}
@@ -250,15 +248,14 @@ details{border-top:1px solid var(--cizgi);margin-top:12px}summary{list-style:non
     <div class="kbas"><h2>Katmanlar</h2><button id="kkapat" aria-label="Katmanları kapat"><svg class="i" aria-hidden="true"><use href="#i-kapat"/></svg></button></div>
     <div class="zemin" role="group" aria-label="Zemin"><button data-z="" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-dogal"/></svg>Doğal</button><button data-z="iklim" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-iklim"/></svg>İklim</button><button data-z="yuk" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-dag"/></svg>Yükseklik</button></div>
     <button class="anah" data-k="eser" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-eser"/></svg><span>Eserler</span><i></i></button>
-    <button class="anah" data-k="adlar" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-ad"/></svg><span>Yer adları<small>Deniz, bölge, nehir ve dağ</small></span><i></i></button>
-    <button class="anah" data-k="sehir" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-sehir"/></svg><span>Büyük şehirler<small>100 bin, 500 bin ve 1 milyon üstü</small></span><i></i></button>
+    <button class="anah" data-k="sehir" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-sehir"/></svg><span>Yerleşim yerleri<small>Seçili tarihteki nüfusa göre</small></span><i></i></button>
+    <ul class="boy"><li><i class="s3"></i>1 milyon+</li><li><i class="s2"></i>500 bin+</li><li><i class="s1"></i>100 bin+</li></ul>
+    <button class="anah" data-k="adlar" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-ad"/></svg><span>Yer adları<small>Deniz, bölge, nehir, dağ</small></span><i></i></button>
     <button class="anah" data-k="su" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-su"/></svg><span>Akarsuları öne çıkar<small>Yatağı değişen nehirler</small></span><i></i></button>
   </div>
   <div id="kutu" hidden>
     <div id="kiklim" class="dar" hidden><div class="kb"><button id="ionce" aria-label="200 yıl geri"><svg class="i" aria-hidden="true"><use href="#i-sol"/></svg></button><button id="iac"><b></b><span></span></button><button id="isonra" aria-label="200 yıl ileri"><svg class="i" aria-hidden="true"><use href="#i-sag"/></svg></button><button id="idar" aria-label="İklim açıklaması" aria-expanded="false" aria-controls="ilej"><svg class="i" aria-hidden="true"><use href="#i-asagi"/></svg></button></div><div class="lej" id="ilej"></div></div>
     <div id="kyuk" hidden><div class="lej2"><i style="background:#66bd70"></i><i style="background:#a8d66b"></i><i style="background:#f7e078"></i><i style="background:#f5b25c"></i><i style="background:#d9804d"></i><i style="background:#a35745"></i><i style="background:#805c73"></i><i style="background:#f2f5ff"></i></div><div class="lej3"><span>0</span><span>200</span><span>500</span><span>1000</span><span>1500</span><span>2000</span><span>3000</span><span>4000 m</span></div></div>
-    <div id="ksehir" hidden><div class="ikili" role="group" aria-label="Hangi nüfus"><button data-sm="tarih" aria-pressed="true">O tarihte</button><button data-sm="bugun" aria-pressed="false">Bugün, 2025</button></div>
-      <div class="boylar" role="group" aria-label="Gösterilen büyüklükler"><button data-sb="3" aria-pressed="true"><i class="s3"></i><span>1 milyon+</span><b></b></button><button data-sb="2" aria-pressed="true"><i class="s2"></i><span>500 bin+</span><b></b></button><button data-sb="1" aria-pressed="true"><i class="s1"></i><span>100 bin+</span><b></b></button></div><p id="syok" hidden></p></div>
     <div id="ksu" hidden><button id="dac"><svg class="i" aria-hidden="true"><use href="#i-su"/></svg>Ne değişti?<span id="dsay"></span></button></div>
   </div>
   <div id="bildir" role="status" hidden></div>
@@ -306,7 +303,7 @@ details{border-top:1px solid var(--cizgi);margin-top:12px}summary{list-style:non
 
 <script src="three.min.js"></script>
 <script src="modeller.js?v=b5d0f7b7"></script>
-<script src="kure.js?v=838fa1ee"></script>
-<script src="arayuz.js?v=10022780"></script>
+<script src="kure.js?v=d68a64f8"></script>
+<script src="arayuz.js?v=d8a1ffbd"></script>
 </body>
 </html>

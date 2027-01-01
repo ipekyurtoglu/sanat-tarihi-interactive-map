@@ -87,7 +87,7 @@ const bulutlar=[];{const g=Modeller.bulut();const m=new T.MeshLambertMaterial({v
  for(const[a,o,b]of[[52,-28,.34],[30,-44,.28],[8,-22,.38],[-14,12,.3],[20,62,.36],[58,58,.3],[-30,46,.34],[44,100,.34],[10,100,.3],[-38,-50,.36],[14,-88,.34],[48,-104,.3],[-10,150,.34],[36,150,.3],[-42,120,.34]]){const o3=new T.Mesh(g,m);o3.userData={a,o,b,h:.35+Math.random()*.4};bulutlar.push(o3);s1.add(o3)}}
 
 /* büyük şehirler: üç boy, üç işaret */
-let SH=[],shK=new Map(),kutuD=null;const SMAX=6000,shG=new T.BufferGeometry;shG.setAttribute('position',new T.BufferAttribute(new Float32Array(SMAX*3),3));shG.setAttribute('b',new T.BufferAttribute(new Float32Array(SMAX),1));shG.setDrawRange(0,0);
+let adAcik=true,SH=[],shK=new Map(),kutuD=null;const SMAX=6000,shG=new T.BufferGeometry;shG.setAttribute('position',new T.BufferAttribute(new Float32Array(SMAX*3),3));shG.setAttribute('b',new T.BufferAttribute(new Float32Array(SMAX),1));shG.setDrawRange(0,0);
 const shN=new T.Points(shG,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uP:{value:1},uS:{value:1},uM:{value:.55}},vertexShader:'attribute float b;uniform float uP,uS,uM;varying float vB,vS;void main(){vB=b;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);vS=(b>2.5?20.:b>1.5?13.:9.)*(b>2.5?mix(1.,uS,uM):uS);gl_PointSize=vS*uP;}',
  fragmentShader:'varying float vB,vS;void main(){float r=length(gl_PointCoord*2.-1.),e=1.6/vS;float a=1.-smoothstep(1.-e,1.,r);if(a<.02)discard;vec3 dis=vec3(.20,.01,.14),c=vB>2.5?vec3(1.,.24,.58):vB>1.5?vec3(1.,.76,.30):vec3(1.);float k=2.6/vS;if(vB>2.5)c=mix(c,vec3(1.),smoothstep(.56-e,.56+e,r));c=mix(c,dis,smoothstep(1.-k-e,1.-k+e*.5,r));gl_FragColor=vec4(c,a);}'}));
 shN.frustumCulled=false;shN.renderOrder=6;s1.add(shN);
@@ -96,7 +96,7 @@ function sehirler(l){SH=l;shN.material.uniforms.uM.value=l.length>700?.9:.55;con
 function sehirSec(){const k=G.k,az=SH.length<70,is=new Set;let n=0;const en=W<820?16:34;
   for(const s of SH){if(n>=en)break;if(s.b===2&&k<(az?7:12)||s.b===1&&k<(az?10:30))continue;const p=ekran(s.n);if(!p[2]||p[0]<6||p[0]>W-20||p[1]<54||p[1]>H-8)continue;n++;is.add(s.id);let d=shK.get(s.id);
    if(!d){const e=document.createElement('div');e.innerHTML='<button></button>';kat.append(e);d={el:e,bt:e.firstChild};d.bt.addEventListener('click',()=>{if(!surukledi)olay.sehir(d.s)});shK.set(s.id,d)}
-   if(d.y!==s.ad+s.yz+s.b){d.y=s.ad+s.yz+s.b;d.el.className='sh b'+s.b;d.bt.textContent=s.ad;const q=document.createElement('small');q.textContent=s.yz;d.bt.append(q);d.w=0}d.s=s}
+   if(d.y!==s.ad+s.b){d.y=s.ad+s.b;d.el.className='sh b'+s.b;d.bt.textContent=s.ad;d.w=0}d.s=s}
   for(const[q,d]of shK)if(!is.has(q)){d.el.remove();shK.delete(q)}
   const kt=document.getElementById('kutu');kutuD=kt&&!kt.hidden&&kt.offsetHeight?[0,56,kt.offsetLeft+kt.offsetWidth,kt.offsetTop+kt.offsetHeight]:null}
 
@@ -213,7 +213,7 @@ function kumele(){
   for(const g of grup){if(i>=MAXN)break;po.setXYZ(i,g.n.x*1.004,g.n.y*1.004,g.n.z*1.004);an.setXY(i,gor.has(g.yer)?0:1,(g.p.la*7.3+g.p.lo*3.1)%1);i++}
   nk.setDrawRange(0,i);po.needsUpdate=an.needsUpdate=true;
   // uygarlık adları
-  const ug=k>=10&&k<e0*1.35?UYG.filter(u=>u.t0<=yilSimdi&&u.t1>=yilSimdi):[];const us=new Set(ug.map(u=>u.id));
+  const ug=adAcik&&k>=10&&k<e0*1.35?UYG.filter(u=>u.t0<=yilSimdi&&u.t1>=yilSimdi):[];const us=new Set(ug.map(u=>u.id));
   for(const[q,d]of uyE)if(!us.has(q)){d.el.remove();uyE.delete(q)}
   for(const u of ug)if(!uyE.has(u.id)){const d=document.createElement('div');d.className='uy';d.style.opacity=0;d.innerHTML='<button></button>';d.firstChild.textContent=u.ad;d.firstChild.addEventListener('click',()=>{if(!surukledi)olay.uygarlik(u)});kat.append(d);uyE.set(u.id,{el:d,n:yon(u.en,u.boy),u})}
   kirli=true}
@@ -356,7 +356,7 @@ return{yon,G,uc,sigdir,adim,boyut,
  iklimAdim,iklimKodu,yerBul,secYer(i){secYer=i;kirli=true},
  esereUc(e,k,sure){yayil(Math.max(YAY*.9,k));const[a,b]=enboy(e._n);uc(a,b,k,sure)},
  denizMi(la,lo){return kiyiD&&la>18&&la<60&&lo>-12&&lo<62&&kiyiD[(Math.floor((60-la)*10)*740+Math.floor((lo+12)*10))*4+1]>110?kiyiD[(Math.floor((60-la)*10)*740+Math.floor((lo+12)*10))*4]<126:la>18&&la<60&&lo>-12&&lo<62?!karada(la,lo):!karaMi(la,lo)},
- katman(o){hedef.uIk=o.zemin==='iklim'?1:0;hedef.uYk=o.zemin==='yuk'?1:0;hedef.uSu=o.su?1:0;ormanKat=o.zemin==='iklim'?[0,0]:o.zemin==='yuk'?[0,1.35]:[1,1];ormanOlc=-1;eserAcik=o.eser;
+ katman(o){adAcik=o.adlar!==false;hedef.uIk=o.zemin==='iklim'?1:0;hedef.uYk=o.zemin==='yuk'?1:0;hedef.uSu=o.su?1:0;ormanKat=o.zemin==='iklim'?[0,0]:o.zemin==='yuk'?[0,1.35]:[1,1];ormanOlc=-1;eserAcik=o.eser;
    if(o.zemin==='yuk'&&U.tY.value===bosDoku){hedef.uYk=0;resimAl('c/yuk.webp').then(t=>{t.colorSpace=T.NoColorSpace;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=4;U.tY.value=t;yukH?.();kirli=true}).catch(()=>olay.olmadi?.('Yükseklik haritası yüklenemedi. Sayfayı yenile.'));yukH=()=>{if(o===sonKat)hedef.uYk=1}}sonKat=o;sonKume=0;hareket=kirli=true},
  yerler(l){for(const g of cogr)g.el?.remove();cogr=l.map(g=>({t0:-1e6,t1:1e6,k0:0,k1:1e9,acik:false,...g,n:yon(g.la,g.lo)}));kirli=true},
  yerAc(f,u){for(const g of cogr){g.acik=f(g);g.ust=u?.(g)}kirli=true},
