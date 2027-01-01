@@ -174,8 +174,9 @@ ul.not li::marker{color:var(--camgobegi)}
 .lej{display:flex;gap:12px;overflow-x:auto;padding:6px 4px 2px;scrollbar-width:none;touch-action:pan-x}.lej span{flex:none;font-size:13px;display:flex;align-items:center;gap:6px}
 .lej i,.renk{width:14px;height:14px;border-radius:4px;display:inline-block;flex:none}.lej .bura{background:var(--sari);color:var(--koyu);border-radius:9px;padding:2px 8px;font-weight:700}
 .lej2{display:grid;grid-template-columns:repeat(8,1fr);height:14px;border-radius:7px;overflow:hidden}.lej3{display:grid;grid-template-columns:repeat(8,1fr);font-size:13px;color:var(--yazi2);margin-top:3px}.lej3 span{white-space:nowrap}
-#ksu p{margin:2px 4px 6px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 12px}#ksu p span{display:flex;gap:6px;align-items:center;white-space:nowrap}#ksu p i{width:18px;height:5px;border-radius:3px}#ksu .cz{background:#fff;height:2px}
-#dac{min-height:44px;width:100%;border-radius:12px;background:var(--panel2);font-weight:700;font-size:15px}
+#kutu>#ksu{background:none;box-shadow:none;padding:0;pointer-events:none}
+#dac{pointer-events:auto;position:relative;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 11px;border-radius:17px;background:var(--panel);box-shadow:var(--golge);font-weight:700;font-size:14px}
+#dac::after{content:"";position:absolute;inset:-5px 0}#dac i{width:14px;height:5px;border-radius:3px;background:#e0338f}
 .ge{position:absolute;left:0;top:0;width:0;height:0;will-change:transform;pointer-events:none}
 .ge button{position:absolute;transform:translate(-50%,calc(-50% + var(--y,0px)));white-space:nowrap;font:700 14px/1.15 var(--metin);color:#fff;text-shadow:0 0 4px rgba(10,10,50,.95),0 1px 3px rgba(10,10,50,.95),0 0 2px rgba(10,10,50,.95);text-align:center;pointer-events:auto;padding:4px 3px}
 .ge button:disabled{color:#fff;cursor:inherit}.ge small{display:block;font-size:13px;font-weight:500}
@@ -221,7 +222,7 @@ ul.not li::marker{color:var(--camgobegi)}
   <div id="kutu" hidden>
     <div id="kiklim" hidden><div class="kb"><button id="ionce" aria-label="200 yıl geri"><svg class="i" viewBox="0 0 24 24"><path d="m14.500 5-7 7 7 7"/></svg></button><button id="iac"><b></b><span></span></button><button id="isonra" aria-label="200 yıl ileri"><svg class="i" viewBox="0 0 24 24"><path d="m9.500 5 7 7-7 7"/></svg></button></div><div class="lej" id="ilej"></div></div>
     <div id="kyuk" hidden><div class="lej2"><i style="background:#66bd70"></i><i style="background:#a8d66b"></i><i style="background:#f7e078"></i><i style="background:#f5b25c"></i><i style="background:#d9804d"></i><i style="background:#a35745"></i><i style="background:#805c73"></i><i style="background:#f2f5ff"></i></div><div class="lej3"><span>0</span><span>200</span><span>500</span><span>1000</span><span>1500</span><span>2000</span><span>3000</span><span>4000 m</span></div></div>
-    <div id="ksu" hidden><p><span><i style="background:#1a75ed"></i>Irmak</span><span><i style="background:#e0338f"></i>Eski kol, bugün yok</span><span><i class="cz"></i>Bugünkü kıyı</span></p><button id="dac">Bu tarihte ne farklı?</button></div>
+    <div id="ksu" hidden><button id="dac"><i></i>Ne değişti?</button></div>
   </div>
   <div id="sagda">
     <button class="yv" id="barti" aria-label="Yaklaş"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>

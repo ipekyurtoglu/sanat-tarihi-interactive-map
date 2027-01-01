@@ -54,8 +54,7 @@ void main(){vec3 P=normalize(vP);float la=degrees(asin(clamp(P.y,-1.,1.))),lo=de
  #define KY(t) (1.-smoothstep(sqrt((t)*uH/4.)-fs,sqrt((t)*uH/4.)+fs,s))
  g=mix(g,vec3(.988,.918,.733),KY(.035)*.9);
  c=mix(c,g,smoothstep(-fs,fs,s));
- if(uSk>.5){float z=bz*2.-1.,fz=fwidth(z)*.8+1e-5;c=mix(c,vec3(.62,.84,.98),smoothstep(-.08-fz,-.08+fz,z)*(1.-uIk));c=mix(c,mix(vec3(.95,.97,1.),vec3(.86,.91,1.),ad(.32,z)),smoothstep(-fz,fz,z)*(1.-uIk*.85));
-  if(uSu>.01){float q=e0*2.-1.,fq=fwidth(q);c=mix(c,vec3(1.),(1.-smoothstep(fq*.9,fq*1.9,abs(q)))*smoothstep(.03,.10,abs(w.r-e0))*uSu*.9);}}
+ if(uSk>.5){float z=bz*2.-1.,fz=fwidth(z)*.8+1e-5;c=mix(c,vec3(.62,.84,.98),smoothstep(-.08-fz,-.08+fz,z)*(1.-uIk));c=mix(c,mix(vec3(.95,.97,1.),vec3(.86,.91,1.),ad(.32,z)),smoothstep(-fz,fz,z)*(1.-uIk*.85));}
  float nl=dot(P,uL);vec3 ko=c*vec3(.30,.33,.66)+vec3(.02,.015,.09);
  float sh=.30*ad(-.42,nl)+.28*ad(-.12,nl)+.42*ad(.18,nl);c=mix(c,mix(ko,c,sh),uFar);
  c=mix(c,c*1.07+.02,ad(.72,nl)*uFar);
