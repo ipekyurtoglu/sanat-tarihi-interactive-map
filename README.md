@@ -1,4 +1,4 @@
-# Sanat tarihi haritası (SNT155)
+# Sanat tarihi interactive map
 
 Derste işlenen 322 eseri ve 46 uygarlığı dönen 3 boyutlu bir dünya küresinde gösteren etkileşimli harita.
 
