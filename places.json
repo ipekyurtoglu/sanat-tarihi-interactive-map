@@ -1,0 +1,1708 @@
+{
+"yer": {
+"chauvet": [
+"Chauvet, Fransa",
+44.39,
+4.42
+],
+"lascaux": [
+"Lascaux, Fransa",
+45.05,
+1.17
+],
+"altamira": [
+"Altamira, İspanya",
+43.38,
+-4.12
+],
+"castellon": [
+"Castellón, İspanya",
+40.42,
+-0.23
+],
+"willendorf": [
+"Willendorf, Avusturya",
+48.32,
+15.4
+],
+"mezhirich": [
+"Mezhirich, Ukrayna",
+49.64,
+31.4
+],
+"eller": [
+"Cueva de las Manos, Arjantin",
+-47.15,
+-70.67
+],
+"beldibi": [
+"Beldibi, Antalya",
+36.72,
+30.56
+],
+"gobekli": [
+"Göbeklitepe, Şanlıurfa",
+37.223,
+38.922
+],
+"karahan": [
+"Karahantepe, Şanlıurfa",
+37.09,
+39.3
+],
+"urfa": [
+"Balıklıgöl, Şanlıurfa",
+37.15,
+38.78
+],
+"nevali": [
+"Nevali Çori, Şanlıurfa",
+37.52,
+38.61
+],
+"cayonu": [
+"Çayönü, Diyarbakır",
+38.22,
+39.73
+],
+"asikli": [
+"Aşıklı Höyük, Aksaray",
+38.35,
+34.23
+],
+"catal": [
+"Çatalhöyük, Konya",
+37.666,
+32.828
+],
+"hacilar": [
+"Hacılar, Burdur",
+37.57,
+30.08
+],
+"arslantepe": [
+"Arslantepe, Malatya",
+38.38,
+38.36
+],
+"stonehenge": [
+"Stonehenge, İngiltere",
+51.179,
+-1.826
+],
+"resid": [
+"Reşid (Rosetta), Mısır",
+31.4,
+30.42
+],
+"gize": [
+"Gize, Mısır",
+29.978,
+31.132
+],
+"saqqara": [
+"Saqqara, Mısır",
+29.871,
+31.216
+],
+"amarna": [
+"Amarna, Mısır",
+27.65,
+30.9
+],
+"luksor": [
+"Teb (Luksor), Mısır",
+25.71,
+32.64
+],
+"krallar": [
+"Krallar Vadisi, Mısır",
+25.74,
+32.6
+],
+"ebusimbel": [
+"Ebu Simbel, Mısır",
+22.337,
+31.626
+],
+"philae": [
+"Philae, Asvan, Mısır",
+24.03,
+32.88
+],
+"fayyum": [
+"Fayyum, Mısır",
+29.31,
+30.84
+],
+"uruk": [
+"Uruk, Irak",
+31.32,
+45.64
+],
+"ur": [
+"Ur, Irak",
+30.96,
+46.1
+],
+"tellasmar": [
+"Tell Asmar, Irak",
+33.48,
+44.73
+],
+"lagas": [
+"Lagaş (Girsu), Irak",
+31.56,
+46.18
+],
+"susa": [
+"Susa, İran",
+32.19,
+48.25
+],
+"khorsabad": [
+"Khorsabad, Irak",
+36.51,
+43.23
+],
+"nimrud": [
+"Nimrud, Irak",
+36.1,
+43.33
+],
+"ninova": [
+"Ninova (Musul), Irak",
+36.36,
+43.15
+],
+"babil": [
+"Babil, Irak",
+32.54,
+44.42
+],
+"persepolis": [
+"Persepolis, İran",
+29.935,
+52.891
+],
+"naksi": [
+"Nakş-ı Rüstem, İran",
+29.988,
+52.874
+],
+"kultepe": [
+"Kültepe, Kayseri",
+38.85,
+35.64
+],
+"alaca": [
+"Alacahöyük, Çorum",
+40.234,
+34.695
+],
+"hattusa": [
+"Hattuşa (Boğazkale), Çorum",
+40.02,
+34.615
+],
+"inandik": [
+"İnandıktepe, Çankırı",
+40.33,
+33.55
+],
+"ivriz": [
+"İvriz, Konya",
+37.41,
+34.17
+],
+"kargamis": [
+"Kargamış, Gaziantep",
+36.83,
+38.015
+],
+"tayinat": [
+"Tell Tayinat, Hatay",
+36.25,
+36.376
+],
+"van": [
+"Van (Tuşba)",
+38.5,
+43.38
+],
+"adilcevaz": [
+"Adilcevaz, Bitlis",
+38.8,
+42.73
+],
+"altintepe": [
+"Altıntepe, Erzincan",
+39.7,
+39.65
+],
+"gordion": [
+"Gordion (Polatlı), Ankara",
+39.65,
+31.98
+],
+"aslankaya": [
+"Aslankaya (Döğer), Afyon",
+39.06,
+30.37
+],
+"goynus": [
+"Göynüş Vadisi, Afyon",
+38.99,
+30.53
+],
+"midas": [
+"Midas Vadisi, Eskişehir",
+39.2,
+30.714
+],
+"lidya": [
+"Lidya (Uşak)",
+38.6,
+28.95
+],
+"troya": [
+"Troya, Çanakkale",
+39.957,
+26.239
+],
+"pazirik": [
+"Pazırık, Altay Dağları",
+50.74,
+88.07
+],
+"esik": [
+"Esik Kurganı, Kazakistan",
+43.35,
+77.45
+],
+"kuloba": [
+"Kul-Oba, Kırım",
+45.35,
+36.42
+],
+"solokha": [
+"Solokha Kurganı, Ukrayna",
+47.29,
+34.3
+],
+"bozkir": [
+"Karadeniz’in kuzeyi",
+48.2,
+38.5
+],
+"girit": [
+"Knossos, Girit",
+35.298,
+25.163
+],
+"miken": [
+"Miken, Yunanistan",
+37.731,
+22.756
+],
+"atina": [
+"Atina, Yunanistan",
+37.9715,
+23.7267
+],
+"olympia": [
+"Olympia, Yunanistan",
+37.638,
+21.63
+],
+"delfi": [
+"Delfi, Yunanistan",
+38.482,
+22.501
+],
+"artemision": [
+"Artemision Burnu, Yunanistan",
+39.01,
+23.25
+],
+"epidauros": [
+"Epidauros, Yunanistan",
+37.596,
+23.079
+],
+"taranto": [
+"Taranto, İtalya",
+40.47,
+17.24
+],
+"bodrum": [
+"Halikarnas (Bodrum), Muğla",
+37.038,
+27.424
+],
+"pompeii": [
+"Pompeii, İtalya",
+40.749,
+14.485
+],
+"sidon": [
+"Sidon (Sayda), Lübnan",
+33.56,
+35.37
+],
+"bergama": [
+"Bergama, İzmir",
+39.132,
+27.184
+],
+"semadirek": [
+"Semadirek, Yunanistan",
+40.5,
+25.53
+],
+"tarquinia": [
+"Tarquinia, İtalya",
+42.25,
+11.77
+],
+"cerveteri": [
+"Cerveteri, İtalya",
+42.0,
+12.1
+],
+"roma": [
+"Roma, İtalya",
+41.893,
+12.486
+],
+"segovia": [
+"Segovia, İspanya",
+40.948,
+-4.118
+],
+"efes": [
+"Efes, İzmir",
+37.941,
+27.342
+],
+"aspendos": [
+"Aspendos, Antalya",
+36.939,
+31.172
+],
+"iznik": [
+"İznik, Bursa",
+40.429,
+29.721
+],
+"istanbul": [
+"İstanbul",
+41.0075,
+28.978
+],
+"ravenna": [
+"Ravenna, İtalya",
+44.418,
+12.2
+],
+"aachen": [
+"Aachen, Almanya",
+50.775,
+6.084
+],
+"lindisfarne": [
+"Lindisfarne, İngiltere",
+55.68,
+-1.8
+],
+"hildesheim": [
+"Hildesheim, Almanya",
+52.153,
+9.944
+],
+"cluny": [
+"Cluny, Fransa",
+46.434,
+4.659
+],
+"arles": [
+"Arles, Fransa",
+43.677,
+4.628
+],
+"londra": [
+"Londra, İngiltere",
+51.508,
+-0.076
+],
+"durham": [
+"Durham, İngiltere",
+54.773,
+-1.576
+],
+"monreale": [
+"Monreale, Sicilya",
+38.082,
+13.292
+],
+"pisa": [
+"Pisa, İtalya",
+43.723,
+10.395
+],
+"chartres": [
+"Chartres, Fransa",
+48.448,
+1.488
+],
+"paris": [
+"Paris, Fransa",
+48.853,
+2.35
+],
+"milano": [
+"Milano, İtalya",
+45.464,
+9.19
+],
+"siena": [
+"Siena, İtalya",
+43.318,
+11.329
+],
+"padova": [
+"Padova, İtalya",
+45.41,
+11.88
+],
+"floransa": [
+"Floransa, İtalya",
+43.773,
+11.256
+],
+"brugge": [
+"Brugge, Belçika",
+51.208,
+3.226
+],
+"denbosch": [
+"’s-Hertogenbosch, Hollanda",
+51.69,
+5.3
+],
+"nurnberg": [
+"Nürnberg, Almanya",
+49.454,
+11.077
+],
+"vatikan": [
+"Vatikan",
+41.9029,
+12.4534
+],
+"orhun": [
+"Orhun Vadisi, Moğolistan",
+47.56,
+102.84
+],
+"mayhan": [
+"Mayhan Uul, Moğolistan",
+47.95,
+104.5
+],
+"ortaasya": [
+"Orta Asya bozkırı",
+45.0,
+75.0
+],
+"bezeklik": [
+"Bezeklik, Turfan",
+42.95,
+89.54
+],
+"kudus": [
+"Kudüs",
+31.778,
+35.235
+],
+"kufe": [
+"Kufe, Irak",
+32.03,
+44.4
+],
+"sam": [
+"Şam, Suriye",
+33.512,
+36.306
+],
+"kuseyr": [
+"Kuseyr Amra, Ürdün",
+31.802,
+36.585
+],
+"msatta": [
+"Mşatta, Ürdün",
+31.737,
+36.01
+],
+"mefcer": [
+"Hırbetü’l-Mefcer, Eriha",
+31.88,
+35.46
+],
+"kayravan": [
+"Kayravan, Tunus",
+35.681,
+10.104
+],
+"samarra": [
+"Samarra, Irak",
+34.206,
+43.88
+],
+"kurtuba": [
+"Kurtuba (Córdoba), İspanya",
+37.879,
+-4.779
+],
+"granada": [
+"Gırnata (Granada), İspanya",
+37.176,
+-3.588
+],
+"hazara": [
+"Hazara, Özbekistan",
+40.17,
+64.9
+],
+"burana": [
+"Burana, Kırgızistan",
+42.746,
+75.25
+],
+"melik": [
+"Ribat-ı Melik, Özbekistan",
+40.12,
+65.15
+],
+"buhara": [
+"Buhara, Özbekistan",
+39.777,
+64.4
+],
+"lesker": [
+"Leşker-i Bazar, Afganistan",
+31.61,
+64.37
+],
+"isfahan": [
+"İsfahan, İran",
+32.67,
+51.685
+],
+"kesan": [
+"Keşan, İran",
+33.98,
+51.44
+],
+"rey": [
+"Rey, İran",
+35.59,
+51.44
+],
+"nahcivan": [
+"Nahçıvan",
+39.21,
+45.41
+],
+"ani": [
+"Ani, Kars",
+40.507,
+43.573
+],
+"beysehir": [
+"Beyşehir, Konya",
+37.68,
+31.72
+],
+"kubadabad": [
+"Kubadabad, Beyşehir Gölü",
+37.7,
+31.42
+],
+"konya": [
+"Konya",
+37.873,
+32.492
+],
+"sultanhani": [
+"Sultan Hanı, Aksaray",
+38.247,
+33.547
+],
+"sivas": [
+"Sivas",
+39.747,
+37.016
+],
+"divrigi": [
+"Divriği, Sivas",
+39.371,
+38.122
+],
+"erzurum": [
+"Erzurum",
+39.906,
+41.277
+],
+"sivrihisar": [
+"Sivrihisar, Eskişehir",
+39.45,
+31.54
+],
+"anadolu": [
+"Anadolu",
+39.0,
+33.9
+],
+"misir": [
+"Mısır",
+28.3,
+30.9
+],
+"sakcagozu": [
+"Sakçagözü, Gaziantep",
+37.18,
+36.93
+],
+"antandros": [
+"Antandros, Balıkesir",
+39.57,
+26.79
+],
+"takibostan": [
+"Tak-ı Bostan, Kirmanşah",
+34.39,
+47.13
+],
+"jarrow": [
+"Jarrow Manastırı, İngiltere",
+54.98,
+-1.47
+],
+"nomgon": [
+"Nomgon, Moğolistan",
+47.3,
+104.0
+],
+"kayseri": [
+"Kayseri",
+38.72,
+35.49
+],
+"ankara": [
+"Ankara",
+39.93,
+32.85
+],
+"bursa": [
+"Bursa",
+40.18,
+29.07
+]
+},
+"muze": {
+"bm": [
+"British Museum",
+"Londra",
+51.519,
+-0.127
+],
+"ng": [
+"National Gallery",
+"Londra",
+51.509,
+-0.128
+],
+"louvre": [
+"Louvre Müzesi",
+"Paris",
+48.861,
+2.336
+],
+"pergamon": [
+"Pergamon Müzesi",
+"Berlin",
+52.521,
+13.397
+],
+"neues": [
+"Neues Museum",
+"Berlin",
+52.5205,
+13.3975
+],
+"berlinm": [
+"Berlin müzeleri",
+"Berlin",
+52.52,
+13.398
+],
+"amm": [
+"Anadolu Medeniyetleri Müzesi",
+"Ankara",
+39.938,
+32.862
+],
+"iam": [
+"İstanbul Arkeoloji Müzeleri",
+"İstanbul",
+41.0117,
+28.9813
+],
+"bogazkoy": [
+"Boğazköy Müzesi",
+"Çorum",
+40.02,
+34.62
+],
+"usak": [
+"Uşak Arkeoloji Müzesi",
+"Uşak",
+38.68,
+29.41
+],
+"met": [
+"Metropolitan Müzesi",
+"New York",
+40.779,
+-73.963
+],
+"boston": [
+"Güzel Sanatlar Müzesi",
+"Boston",
+42.339,
+-71.094
+],
+"freer": [
+"Freer Gallery",
+"Washington",
+38.888,
+-77.027
+],
+"ngw": [
+"National Gallery of Art",
+"Washington",
+38.891,
+-77.02
+],
+"ermitaj": [
+"Ermitaj Müzesi",
+"St. Petersburg",
+59.94,
+30.313
+],
+"puskin": [
+"Puşkin Müzesi",
+"Moskova",
+55.747,
+37.605
+],
+"kahire": [
+"Mısır Ulusal Müzesi",
+"Kahire",
+30.048,
+31.234
+],
+"bagdat": [
+"Irak Müzesi",
+"Bağdat",
+33.328,
+44.385
+],
+"viyanaefes": [
+"Efes Müzesi (Sanat Tarihi Müzesi)",
+"Viyana",
+48.206,
+16.364
+],
+"viyanadoga": [
+"Doğa Tarihi Müzesi",
+"Viyana",
+48.205,
+16.36
+],
+"atinam": [
+"Ulusal Arkeoloji Müzesi",
+"Atina",
+37.989,
+23.733
+],
+"delfim": [
+"Delfi Müzesi",
+"Delfi",
+38.48,
+22.5
+],
+"kandiye": [
+"Arkeoloji Müzesi",
+"Kandiye",
+35.339,
+25.137
+],
+"taras": [
+"Ulusal Arkeoloji Müzesi",
+"Taranto",
+40.473,
+17.238
+],
+"napoli": [
+"Ulusal Arkeoloji Müzesi",
+"Napoli",
+40.853,
+14.25
+],
+"vatm": [
+"Vatikan Müzeleri",
+"Vatikan",
+41.9065,
+12.4536
+],
+"capitol": [
+"Capitolini Müzeleri",
+"Roma",
+41.893,
+12.4825
+],
+"giulia": [
+"Villa Giulia Ulusal Müzesi",
+"Roma",
+41.918,
+12.478
+],
+"marco": [
+"San Marco Bazilikası",
+"Venedik",
+45.4345,
+12.3397
+],
+"accv": [
+"Accademia",
+"Venedik",
+45.431,
+12.328
+],
+"uffizi": [
+"Uffizi",
+"Floransa",
+43.768,
+11.255
+],
+"opera": [
+"Museo dell’Opera del Duomo",
+"Floransa",
+43.773,
+11.257
+],
+"bargello": [
+"Bargello Müzesi",
+"Floransa",
+43.77,
+11.258
+],
+"accf": [
+"Accademia Galerisi",
+"Floransa",
+43.777,
+11.259
+],
+"sienam": [
+"Duomo Müzesi",
+"Siena",
+43.318,
+11.33
+],
+"prado": [
+"Prado Müzesi",
+"Madrid",
+40.414,
+-3.692
+],
+"krakow": [
+"Czartoryski Müzesi",
+"Krakov",
+50.065,
+19.94
+],
+"efesm": [
+"Efes Müzesi",
+"Selçuk",
+37.949,
+27.368
+],
+"ashmolean": [
+"Ashmolean Müzesi",
+"Oxford",
+51.755,
+-1.26
+],
+"urfam": [
+"Şanlıurfa Arkeoloji Müzesi",
+"Şanlıurfa",
+37.155,
+38.785
+],
+"konyam": [
+"Konya’da müzede",
+"Konya",
+37.873,
+32.49
+],
+"buyuksaray": [
+"Büyük Saray Mozaikleri Müzesi",
+"İstanbul",
+41.0045,
+28.9765
+],
+"blib": [
+"British Library",
+"Londra",
+51.53,
+-0.127
+],
+"SULTAN": [
+"Sultanahmet Meydanı",
+"İstanbul",
+41.0058,
+28.9757
+],
+"torino": [
+"Museo Egizio",
+"Torino",
+45.068,
+7.684
+],
+"manchester": [
+"Manchester Müzesi",
+"Manchester",
+53.466,
+-2.234
+],
+"eti": [
+"Eti Arkeoloji Müzesi",
+"Eskişehir",
+39.768,
+30.526
+],
+"laurenz": [
+"Laurenziana Kütüphanesi",
+"Floransa",
+43.775,
+11.253
+]
+},
+"uyg": [
+{
+"id": "paleolitik",
+"ad": "Mağara sanatı",
+"t0": -36000,
+"t1": -12000,
+"en": 44.4,
+"boy": 1.5,
+"ikon": "magara",
+"ozet": "İnsanın ilk resim ve heykelleri: mağara duvarları ve küçük kadın figürinleri.",
+"hoca": "Sınav bu dönemden başlıyor: Altamira = Paleolitik.",
+"b": [
+"Sanat nedir? Slaytta: bilinçli olarak insan eliyle yapılmış, özgün obje; yaratıcılığın ve hayal gücünün ifadesi. Gombrich: “Sanat yoktur, sanatçı vardır.”",
+"Sanat tarihi, insanlığın maddi kültür ürünlerini inceleyen bilim dalıdır. Yardımcıları: tarih, arkeoloji, antropoloji, paleografi (eski yazı), epigrafi (kitabe), nümizmatik (sikke), filoloji, kronoloji, sigilografi (mühür), heraldik (arma).",
+"“İlkel” denmesi basit oldukları için değil, insanlığın ilk koşullarına yakın oldukları için.",
+"Dönemler: Paleolitik (Yontma Taş), Mezolitik (Orta Taş), Neolitik (Cilalı Taş), Kalkolitik (Bakır-Taş)."
+]
+},
+{
+"id": "neolitik",
+"ad": "Anadolu Neolitiği",
+"t0": -12000,
+"t1": -5500,
+"en": 38.5,
+"boy": 36.2,
+"ikon": "hoyuk",
+"ozet": "Avcılıktan yerleşik hayata geçiş: tapınaklar, köyler, tarım.",
+"hoca": "Karahantepe ve Göbeklitepe’yi karıştırma: 2,3 m’lik heykel Karahantepe’den.",
+"b": [
+"Höyük: üst üste yerleşimlerden oluşan yapay tepe. Kerpiç ve taş evler yıkıldıkça tepe yükselir.",
+"Diğer yerleşimler: Hallan Çemi (Batman), Körtiktepe, Yumuktepe, Canhasan, Köşkhöyük."
+]
+},
+{
+"id": "ilk-asya",
+"ad": "Orta Asya’nın ilk kültürleri",
+"t0": -5000,
+"t1": -700,
+"en": 47.0,
+"boy": 80.0,
+"ikon": "at",
+"ozet": "Kemik aletlerden atlı göçebe hayata uzanan bozkır kültürleri.",
+"hoca": "",
+"b": [
+"Anav (MÖ 4500’den), Kelteminar (MÖ 5000–3000; dokuma ve çömlek), Afanasyevo (MÖ 3000–1700), Andronovo (1700–1200), Karasuk (1200–700), Tagar (7.–2. yy).",
+"Afanasyevo mezarlarında at, sığır ve deve evcilleştirilmiş, bakır işlenmiş. Kartalı kutsal sayıp mezara pençesini koyarlardı; kartal (karakuş) Tanrı Ülgen’in oğullarından."
+]
+},
+{
+"id": "misir",
+"ad": "Mısırlılar",
+"t0": -3100,
+"t1": -30,
+"en": 27.0,
+"boy": 28.2,
+"ikon": "piramit",
+"ozet": "Nil çevresinde, sonsuz yaşama inanan, kalıcı ve dev taş yapılar uygarlığı.",
+"hoca": "Ra, Horus’un gözü ve Tutankamon’un mezarı hocanın “çok önemli” dedikleri.",
+"b": [
+"Mısırlılar ülkelerine “kara yurt” anlamında Kemet derdi. Yıl üçe ayrılırdı: sel, ekim, hasat.",
+"Maat: adalet, düzen, doğruluk. Ankh: sonsuz hayat. Lotus Yukarı Mısır’ın, papirus Aşağı Mısır’ın simgesi.",
+"Resim kuralı: bacaklar yandan, gövde önden, baş profilden. Amaç güzel değil, eksiksiz göstermek; önemli kişi büyük çizilir.",
+"Evler çamur tuğladandı, çoğu yok oldu. Amarna’daki bir villada bekçi kulübesi, avlu, merkez oda ve Aton’a küçük bir tapınak vardı.",
+"Slaytta bir öğrencinin yazı ödevi de var: öğretmen yanlışları kırmızıyla düzeltmiş (MÖ 1981–1802).",
+"Yaratılış: Atum ilk sulardan çıkar, Şu ve Tefnut’u, onlar Geb (yer) ve Nut’u (gök) var eder; onlardan Osiris, İsis, Set ve Neftis doğar."
+]
+},
+{
+"id": "sumer",
+"ad": "Sümerler",
+"t0": -3500,
+"t1": -2000,
+"en": 30.2,
+"boy": 47.6,
+"ikon": "ziggurat",
+"ozet": "Yazıyı, zigguratı ve ilk kentleri kuran Mezopotamya uygarlığı.",
+"hoca": "Ziggurat tapınak, piramit mezar; karıştırma.",
+"b": [
+"Tahıl, nem ve böcekten korunmak için kil kaplarda saklanırdı; kayıt ihtiyacından yazı doğdu.",
+"MÖ 6000’lerde köyler, 3500’lerde büyük kentler kuruldu.",
+"60’lık sayı sistemi kullandılar: 60 saniye, 60 dakika ve 360 derece onlardan kaldı."
+]
+},
+{
+"id": "akad",
+"ad": "Akadlar",
+"t0": -2350,
+"t1": -2150,
+"en": 34.9,
+"boy": 43.2,
+"ikon": "stel",
+"ozet": "Sümer ülkesini fetheden, ilk büyük Mezopotamya imparatorluğu.",
+"hoca": "",
+"b": [
+"Kral Sargon MÖ 2300’de Sümer’i aldı. “Hatti” adı ilk kez Akad levhalarında geçer."
+]
+},
+{
+"id": "babil",
+"ad": "Babil",
+"t0": -1900,
+"t1": -1600,
+"en": 32.1,
+"boy": 43.4,
+"ikon": "stel",
+"ozet": "Hammurabi kanunlarıyla bilinen Mezopotamya uygarlığı.",
+"hoca": "Hammurabi Steli = Babil.",
+"b": [
+"Kral gücünü tanrıdan aldığını gösterir: Hammurabi kanunları güneş tanrısı Şamaş’tan alır."
+]
+},
+{
+"id": "asur",
+"ad": "Asurlular",
+"t0": -1950,
+"t1": -612,
+"en": 35.5,
+"boy": 41.6,
+"ikon": "lamassu",
+"ozet": "Sanatı askerî gücün propagandası yapan savaşçı uygarlık.",
+"hoca": "Lamassu ve saray: hoca çoğunlukla soruyor.",
+"b": [
+"Kentleri surlu kale kentler; saraylarını kabartmalar ve lamassular korur.",
+"Anadolu’ya yazıyı Asurlu tüccarlar getirdi (Kültepe). Hitit, Urartu ve Pers sanatını etkilediler."
+]
+},
+{
+"id": "yeni-babil",
+"ad": "Yeni Babil",
+"t0": -626,
+"t1": -539,
+"en": 31.9,
+"boy": 44.9,
+"ikon": "istar",
+"ozet": "Nabukednezzar’ın sırlı tuğlalı, görkemli Babil’i.",
+"hoca": "İştar Kapısı: Pergamon Müzesi, Berlin.",
+"b": [
+"Aslan İştar’ı, boğa Adad’ı, ejder Marduk’u simgeler. Kent MÖ 539’da Perslere geçti."
+]
+},
+{
+"id": "pers",
+"ad": "Persler",
+"t0": -550,
+"t1": -330,
+"en": 32.0,
+"boy": 55.0,
+"ikon": "sutunlu",
+"ozet": "Çok sütunlu saraylarıyla, tanrı için değil imparator için yapan uygarlık.",
+"hoca": "",
+"b": [
+"Büyük Kiros halkları tek yönetimde birleştirdi; herkese hak ve adalet anlayışı getirdi.",
+"Saraylarında Asur (lamassu) ve Mısır (sütunlu salon) etkisi var. Zerdüşt inancında Ahuramazda iyilik, Ehrimen kötülük tanrısı."
+]
+},
+{
+"id": "hatti",
+"ad": "Hattiler",
+"t0": -2600,
+"t1": -1900,
+"en": 40.9,
+"boy": 33.6,
+"ikon": "gunes",
+"ozet": "Anadolu’nun yerli halkı; törensel bronz sembollerin sahibi.",
+"hoca": "Güneş kursu Hatti’ye ait, Hitit’e değil!",
+"b": [
+"Yazıları yoktu; Mezopotamya kaynakları buraya “Hatti ülkesi” der. Boğa hava, geyik doğa tanrısının simgesi."
+]
+},
+{
+"id": "hitit",
+"ad": "Hititler",
+"t0": -1650,
+"t1": -1190,
+"en": 39.2,
+"boy": 34.2,
+"ikon": "kapiS",
+"ozet": "Anadolu’nun ilk büyük imparatorluğu, başkenti Hattuşa.",
+"hoca": "Hattuşa sfenksleri: Berlin’den 2011’de döndü, Boğazköy Müzesi.",
+"b": [
+"Hatti kültürünü kendilerine kattılar; çivi yazısı ve hiyeroglif kullandılar. Yaklaşık 400 yıl hüküm sürdüler.",
+"Yendikleri halkların tanrılarını da kabul ettiler. Kraliçe yönetimde söz sahibiydi (Puduhepa).",
+"Sivri külah tanrı işaretidir; külah büyüdükçe tanrı önemlidir."
+]
+},
+{
+"id": "gec-hitit",
+"ad": "Geç Hitit krallıkları",
+"t0": -1190,
+"t1": -700,
+"en": 36.9,
+"boy": 36.9,
+"ikon": "stel",
+"ozet": "Hititler yıkılınca güneyde kurulan küçük krallıklar.",
+"hoca": "",
+"b": [
+"Ortostat: duvar eteğine dizilen, hikâye anlatan kabartmalı taş. Sorguçlu miğer buradan Yunan dünyasına geçti."
+]
+},
+{
+"id": "urartu",
+"ad": "Urartular",
+"t0": -860,
+"t1": -590,
+"en": 39.2,
+"boy": 43.6,
+"ikon": "kaya",
+"ozet": "Van (Tuşba) merkezli, madencilikte usta dağ krallığı.",
+"hoca": "",
+"b": [
+"Asur kaynaklarında Urartu ya da Ararat diye geçer. Savaş tanrısı Haldi, fırtına tanrısı Teişeba.",
+"Kaleleri: Toprakkale, Çavuştepe, Ayanis (Van’ın 38 km kuzeyi, erzak depolarıyla), Adilcevaz Kef Kalesi, Erivan’daki Erebuni."
+]
+},
+{
+"id": "frig",
+"ad": "Frigler",
+"t0": -900,
+"t1": -600,
+"en": 39.6,
+"boy": 30.9,
+"ikon": "kaya",
+"ozet": "Kayaları kutsal sayan, tümülüs ve ahşap ustası uygarlık.",
+"hoca": "Midas Anıtı = Frig. Tümülüs mezar, höyük yerleşim.",
+"b": [
+"Diğer adları Brigler; Sakarya çevresine yerleştiler. Tarım, at, dokuma ve fibula ticaretiyle tanınırlar. Yazıları hâlâ çözülemedi."
+]
+},
+{
+"id": "lidya",
+"ad": "Lidyalılar",
+"t0": -680,
+"t1": -547,
+"en": 38.4,
+"boy": 28.2,
+"ikon": "hazine",
+"ozet": "Altını bol, ilk sikkeyi basan krallık; başkenti Sardes.",
+"hoca": "",
+"b": [
+"Gediz ile Menderes arasında. Zenginliği Paktolos (Sart) Çayı’nın altınından. Kral Kroisos = Karun."
+]
+},
+{
+"id": "minos",
+"ad": "Girit (Minos)",
+"t0": -2700,
+"t1": -1450,
+"en": 35.05,
+"boy": 24.6,
+"ikon": "saray",
+"ozet": "Denizci ada uygarlığı; saraylar, boğa ve deniz canlıları.",
+"hoca": "",
+"b": [
+"Adını efsanevi Kral Minos’tan alır. Depremler ve Mikenlerin gelişiyle sona erdi."
+]
+},
+{
+"id": "miken",
+"ad": "Mikenler",
+"t0": -1600,
+"t1": -1100,
+"en": 37.3,
+"boy": 22.3,
+"ikon": "kapiA",
+"ozet": "Surlu kalelerde yaşayan savaşçı kara uygarlığı.",
+"hoca": "",
+"b": [
+"Akalar MÖ 1800’lerde Yunanistan’a geldi. Kentleri: Miken, Tiryns, Pylos. Dorlar MÖ 1100 civarında yıktı.",
+"Dev taşlı duvarlara “kiklopik duvar” denir."
+]
+},
+{
+"id": "yunan",
+"ad": "Yunanlar (Helenler)",
+"t0": -800,
+"t1": -330,
+"en": 39.0,
+"boy": 22.2,
+"ikon": "tapinak",
+"ozet": "İnsanı ölçü alan, ideal oran ve denge arayan sanat.",
+"hoca": "Heykel: arkaik dik ve donuk, klasik ideal ve dengeli.",
+"b": [
+"Şehir devletleri (polis): demokrat Atina, aristokrat Sparta. Demokrasi: demos (halk) + kratia (güç).",
+"Thales Mısır ve Mezopotamya’yı gezdi; Pisagor her şeyin sayıyla açıklanacağını söyledi; Hipokrat tıbbı, Herodot tarihi başlattı.",
+"Evrenin başında Khaos var; sonra Gaia (toprak), Tartaros, Eros. Gaia ile Uranos’tan Titanlar ve Kykloplar; Kronos ile Rheia’dan Olympos tanrıları doğar.",
+"12 tanrı: Zeus, Hera, Poseidon, Demeter, Apollon, Artemis, Ares, Aphrodite, Hermes, Athena, Hephaistos, Hestia.",
+"Medusa’nın kanından kanatlı at Pegasus doğar.",
+"Sütun düzenleri: Dor sade, İon iki yanı kıvrımlı, Korint akantus yapraklı.",
+"Dikdörtgen stel: adak ya da mezar taşı."
+]
+},
+{
+"id": "iskit",
+"ad": "İskitler (Sakalar)",
+"t0": -700,
+"t1": -300,
+"en": 48.6,
+"boy": 36.5,
+"ikon": "kap",
+"ozet": "Karadeniz’in kuzeyinden Çin’e uzanan, altın işçisi göçebeler.",
+"hoca": "",
+"b": [
+"Adları Yunanlardan. Hayvan üslubu: birbiriyle mücadele eden hareketli hayvanlar; geyik genelde çökmüş gösterilir."
+]
+},
+{
+"id": "hun",
+"ad": "Asya Hunları",
+"t0": -500,
+"t1": -200,
+"en": 49.2,
+"boy": 90.5,
+"ikon": "hali",
+"ozet": "Çin kaynaklarında Hiung-nu; kurganlarıyla tanıdığımız atlı kültür.",
+"hoca": "Pazırık halısı hocanın “en önemli” dediği soru.",
+"b": [
+"MÖ 318’de Çinlilerle antlaşma yaptılar; Çin Seddi onlara karşı örüldü.",
+"Batıya gidenler Attila (434–453) döneminde Avrupa’ya hükmetti; Ak Hunlar 564’te bitti; Tapgaçlar Budizmle Çinlileşti.",
+"Geyik yer ile gök arasında yol gösterici, kutsal hayvan. Alp ölünce atının kuyruğu kesilip mezara tuğ dikilir. Grifon: kartal başlı aslan."
+]
+},
+{
+"id": "samanizm",
+"ad": "Şamanizm ve Gök Tanrı inancı",
+"t0": -900,
+"t1": 700,
+"en": 52.0,
+"boy": 96.0,
+"ikon": "davul",
+"ozet": "Eski Türklerin doğa ve ruhlara dayalı inancı.",
+"hoca": "Hayat ağacı: “Sınavlarda mutlaka sordum.”",
+"b": [
+"Kut: başarıyı hükümdara Tanrı verir; başaramazsa kutu alınır.",
+"Umay Ana doğumu korur, karşıtı Alkarısı. Ülgen gökteki iyi tanrı."
+]
+},
+{
+"id": "helen",
+"ad": "Helenistik çağ",
+"t0": -330,
+"t1": -60,
+"en": 37.9,
+"boy": 30.3,
+"ikon": "sunak",
+"ozet": "İskender sonrası: süslü, hareketli, duygulu sanat.",
+"hoca": "Nike, Zeus Sunağı ve Laokoon’un müzesi ya da dönemi sorulabiliyor.",
+"b": [
+"II. Philip Yunanistan’ı aldı; oğlu İskender doğuya ilerledi, ölünce generalleri krallıklar kurdu.",
+"Sanat artık kralın gücünü gösterir; büyük kentler ve kütüphaneler (İskenderiye, Bergama) kurulur."
+]
+},
+{
+"id": "etrusk",
+"ad": "Etrüskler",
+"t0": -800,
+"t1": -295,
+"en": 42.9,
+"boy": 11.2,
+"ikon": "lahit",
+"ozet": "Roma’dan önce İtalya’nın uygarlığı; renkli mezar freskleri.",
+"hoca": "",
+"b": [
+"Toskana bölgesinde yaşadılar; MÖ 753–509 arasında Roma’ya kral oldular. MÖ 295’te Romalılara yenildiler.",
+"Tapınakları: derin sütunlu giriş, üçgen alınlık, kaideli sütun. Bu düzene Toskana düzeni denir."
+]
+},
+{
+"id": "roma",
+"ad": "Roma İmparatorluğu",
+"t0": -295,
+"t1": 395,
+"en": 43.4,
+"boy": 12.9,
+"ikon": "amfi",
+"ozet": "Kemer, kubbe ve betonla dev yapılar kuran imparatorluk.",
+"hoca": "Önemli yapıların hangi şehirde olduğunu bil. Parthenon ile Pantheon’u karıştırma.",
+"b": [
+"Dönemler: Krallık (MÖ 753–509), Cumhuriyet (509–31), İmparatorluk. Julius Sezar öldürülünce Octavianus “Augustus” olarak tek yönetici oldu.",
+"Toplum: patriciler (soylular), plepler (halk), atlı sınıf, mülksüz proletarii, azatlılar ve köleler.",
+"Eğitim: çocuklar 7 yaşında “ludus” okuluna gider, 17’sinde orduya katılırdı.",
+"Seçmecilik (eklektizm): her halktan işine yarayanı aldılar. Yunan bronzlarını mermerden kopyaladılar; portrede ise gerçek yüzü gösterdiler.",
+"Beton: kum, kireç ve volkanik kül (pozzolana). Vitruvius’un üç kuralı: sağlamlık, işlevsellik, estetik.",
+"Forum: kentin meydanı ve yönetim merkezi; en önemlisi Forum Romanum."
+]
+},
+{
+"id": "erken-hristiyan",
+"ad": "Erken Hristiyanlık",
+"t0": 100,
+"t1": 500,
+"en": 44.5,
+"boy": 13.9,
+"ikon": "resim",
+"ozet": "Yasak dönemde katakomplarda başlayan, sembollerle konuşan sanat.",
+"hoca": "İyi Çoban, güvercin, tavus kuşu = erken Hristiyan. 313 Milano Fermanı = Constantinus.",
+"b": [
+"312 Milvian Köprüsü, 313 Milano Fermanı, 325 İznik Konsili, 380 resmî din, 395 imparatorluğun bölünmesi, 476 Batı Roma’nın sonu.",
+"Semboller: balık (İsa Mesih, Tanrı’nın Oğlu, Kurtarıcı), XP, alfa-omega, asma ve üzüm, tavus kuşu, kantharos.",
+"İlk kiliseler Roma bazilikasından gelir. Tevrat’ta put yasağı olduğu için resim Romalılar arasında gelişti."
+]
+},
+{
+"id": "dogu-roma",
+"ad": "Doğu Roma",
+"t0": 330,
+"t1": 1453,
+"en": 40.5,
+"boy": 27.6,
+"ikon": "ayasofya",
+"ozet": "Konstantinopolis merkezli, mozaik ve kubbe ustası Roma.",
+"hoca": "Hoca: “Bizans diye bir imparatorluk yok”, doğrusu Doğu Roma.",
+"b": [
+"Başkent 11 Mayıs 330’da Byzantion’a taşındı: Nova Roma. Fatih 1453’te son verdi.",
+"Dönemler: İlk (330–850), Orta (850–1200, Haçlılarla biter), Geç (1200–1453).",
+"İkonoklazm (726–842): dinî resimler yasaklandı, yerine haç yapıldı.",
+"Terimler: pandantif, omphalion, theotokos, deesis, koimesis, hale, tessera, impost başlık."
+]
+},
+{
+"id": "sasani",
+"ad": "Sasaniler",
+"t0": 224,
+"t1": 651,
+"en": 33.4,
+"boy": 48.6,
+"ikon": "kaya",
+"ozet": "İran’da hayat ağacı motifini yaşatan uygarlık.",
+"hoca": "",
+"b": [
+"Göktürklerle birlikte Ak Hun ülkesini paylaştılar."
+]
+},
+{
+"id": "gokturk",
+"ad": "Göktürkler",
+"t0": 552,
+"t1": 745,
+"en": 46.6,
+"boy": 101.0,
+"ikon": "yazit",
+"ozet": "Türk adını devlet adı yapan ilk devlet.",
+"hoca": "Orhun Yazıtları ve balbal = Göktürk.",
+"b": [
+"552’de Ötüken’de kuruldu, 682’de ikinci kez. Yazıtları 1889’da Yadrintsev buldu, 1893’te Thomsen çözdü."
+]
+},
+{
+"id": "uygur",
+"ad": "Uygurlar",
+"t0": 745,
+"t1": 950,
+"en": 43.6,
+"boy": 87.6,
+"ikon": "magara",
+"ozet": "Yerleşik hayata geçen, tapınak ve resim yapan Türkler.",
+"hoca": "",
+"b": [
+"Maniheizm ve Budizm etkisiyle şehir ve tapınak kurdular; Göktürklerden farkı bu."
+]
+},
+{
+"id": "emevi",
+"ad": "Emeviler",
+"t0": 661,
+"t1": 750,
+"en": 30.9,
+"boy": 37.6,
+"ikon": "sahra",
+"ozet": "İslam sanatının ilk büyük yapılarını kuran hanedan.",
+"hoca": "Kubbetü’s-Sahra, Kuseyr Amra ve Mşatta = Emevi.",
+"b": [
+"İslam sanatının dili: bitkisel süs, geometrik desen ve yazı. Dinî yapıda figür hoş karşılanmaz; saray ve hamamda serbest.",
+"Kufe tipi cami: açık avlu ve enine ibadet alanı. Roma’dan devşirme sütun kullandılar."
+]
+},
+{
+"id": "abbasi",
+"ad": "Abbasiler",
+"t0": 750,
+"t1": 1200,
+"en": 32.9,
+"boy": 45.6,
+"ikon": "sarmal",
+"ozet": "Irak merkezli, ordusunda Türkler olan halifelik.",
+"hoca": "",
+"b": [
+"Emeviler Arapları üstün tutardı; Abbasiler ırka değil dine dayandı. Lüster seramik Bağdat ve Samarra’da başladı."
+]
+},
+{
+"id": "endulus",
+"ad": "Endülüs Emevileri",
+"t0": 756,
+"t1": 1031,
+"en": 38.7,
+"boy": -4.0,
+"ikon": "kurtuba",
+"ozet": "Abbasilerden kaçıp İspanya’da devlet kuran Emeviler.",
+"hoca": "Kurtuba Ulu Camii = İspanya.",
+"b": [
+"At nalı ve iki renkli kemer bu bölgenin imzası."
+]
+},
+{
+"id": "kavimler",
+"ad": "Kavimler Göçü toplulukları",
+"t0": 400,
+"t1": 750,
+"en": 49.5,
+"boy": 3.5,
+"ikon": "hazine",
+"ozet": "Roma’yı yıkan Germen halkları; renkli taş kakmalı broşlar.",
+"hoca": "",
+"b": [
+"Hun baskısıyla batıya geldiler: Ostrogotlar ve Lombardlar İtalya’ya, Franklar Fransa’ya, Vizigotlar İspanya’ya, Anglosaksonlar İngiltere’ye.",
+"Slayt örnekleri: kartal biçimli Ostrogot fibulaları (5. yy), Kingston Broşu (7. yy), Sutton Hoo kemer tokası (7. yy). Düğümlü yılan motifi koruyucu.",
+"Karanlık Çağ’da tuğla unutulmuş, halk ahşap-çamur kulübelerde yaşıyordu."
+]
+},
+{
+"id": "karolenj",
+"ad": "Karolenj ve Otto sanatı",
+"t0": 751,
+"t1": 1030,
+"en": 50.3,
+"boy": 8.0,
+"ikon": "kubbeK",
+"ozet": "Charlemagne ile Roma’yı yeniden canlandırma çabası.",
+"hoca": "",
+"b": [
+"Karolenj Rönesansı: Charlemagne kendini Roma’nın mirasçısı sayar. 10. yüzyılda doğuda Otto hanedanı gelir.",
+"Dört İncil simgesi: Matta melek, Markos aslan, Luka boğa, Yuhanna kartal (kökeni Hezekiel kitabı).",
+"Diğer eserler: Lorsch İncili, Lindau İncili, fildişi Papa Gregorius."
+]
+},
+{
+"id": "romanesk",
+"ad": "Romanesk",
+"t0": 1000,
+"t1": 1180,
+"en": 47.4,
+"boy": 3.9,
+"ikon": "katedralR",
+"ozet": "Kalın duvarlı, yuvarlak kemerli, kale gibi yapılar.",
+"hoca": "Kalın duvar ve yuvarlak kemer Romanesk’tir, Gotik değil.",
+"b": [
+"11–12. yy. Normanlar İngiltere’ye taşıdı. Pencereler küçük ve az; yapılar kırsalda, manastırlarda.",
+"Rölik kültü: azizlerin kalıntıları hacı çeker, kiliseye gelir sağlar. Haçlı Seferleri 1095’te Papa II. Urbanus’la başladı.",
+"Manastır sözcüğü “tek başına yaşamak”tan; kurucusu Mısırlı Pachomios.",
+"Patristik felsefe (4–5. yy): kilise babaları inancı akılla açıklar; en ünlüsü Augustinus."
+]
+},
+{
+"id": "gotik",
+"ad": "Gotik",
+"t0": 1150,
+"t1": 1400,
+"en": 48.2,
+"boy": 3.6,
+"ikon": "katedral",
+"ozet": "Sivri kemer ve vitrayla göğe yükselen kent katedralleri.",
+"hoca": "“Hangisi Gotik mimarinin özelliklerinden değildir?” diye sorabiliyor.",
+"b": [
+"12–14. yy. Sivri kemer, ince duvar, uçan payanda, büyük vitray, gül pencere, yüksek kuleler.",
+"Adını Rönesans’ta Vasari aşağılamak için koydu: “kaba, Gotlara ait”. Gombrich: Gotik gökyüzü kiliseleri yaratır.",
+"Skolastik felsefe: okul felsefesi; temsilcisi Aquinolu Thomas, temeli düzen. İlk üniversiteler: Bologna 1158, Paris 1200.",
+"Okuma yazma az olduğu için heykel ve vitray İncil’i anlatır. Galler’deki Harlech Kalesi İstanbul surlarından etkilenmiş."
+]
+},
+{
+"id": "gec-ortacag",
+"ad": "Geç Ortaçağ İtalya’sı",
+"t0": 1250,
+"t1": 1400,
+"en": 43.1,
+"boy": 12.1,
+"ikon": "resim",
+"ozet": "Sanatçıların imza atmaya başladığı dönem.",
+"hoca": "",
+"b": [
+"İkonografi: dinî resimlerin konusunu ve anlamını çözme. İkon: kutsal kişinin ahşap panele resmi."
+]
+},
+{
+"id": "ronesans",
+"ad": "Rönesans",
+"t0": 1400,
+"t1": 1560,
+"en": 44.6,
+"boy": 10.7,
+"ikon": "duomo",
+"ozet": "Antik Yunan ve Roma’nın yeniden doğuşu; merkezde insan.",
+"hoca": "Önce üç ad: Leonardo, Michelangelo, Raffaello.",
+"b": [
+"Hazırlayanlar: hümanizm (Petrarca, Bruni), hareketli matbaa, pusula ve keşifler, 1439 Floransa Konsili, 1453 İstanbul’un fethi.",
+"Medici ailesi sanatçıların koruyucusu. Careggi’deki akademide Ficino, Platon’u yorumladı.",
+"Üç Davud: Donatello şapkalı ve çıplak bronz; Verrocchio giyinik bronz; Michelangelo 5,17 m mermer.",
+"Perspektif, ışık-gölge, piramit kompozisyon, sfumato."
+]
+},
+{
+"id": "kuzey",
+"ad": "Kuzey Rönesansı",
+"t0": 1420,
+"t1": 1530,
+"en": 51.6,
+"boy": 7.0,
+"ikon": "resim",
+"ozet": "Hollanda, Belçika ve Almanya: ince ayrıntı ve gizli simgeler.",
+"hoca": "",
+"b": [
+"Van Eyck yağlıboyayı geliştirdi. İtalya’daki idealizm yok; ev içi ve ahlak dersi var.",
+"Martin Luther 1517’de 95 tezle para karşılığı günah bağışlamayı (endüljans) eleştirdi: Reform."
+]
+},
+{
+"id": "karahan",
+"ad": "Karahanlılar",
+"t0": 900,
+"t1": 1200,
+"en": 41.4,
+"boy": 71.0,
+"ikon": "minaret",
+"ozet": "İlk Müslüman Türk devletlerinden.",
+"hoca": "",
+"b": [
+"Tuğla hem taşıyıcı hem süs. Anadolu’daki cami ve minare tipleri buradan geldi. “Kara” yücelik demek.",
+"İbn Fadlan seyahatnamesi Türkleri anlatır."
+]
+},
+{
+"id": "gazne",
+"ad": "Gazneliler",
+"t0": 963,
+"t1": 1186,
+"en": 33.2,
+"boy": 67.3,
+"ikon": "saray",
+"ozet": "İslam sanatını Hindistan’a taşıyan Türk devleti.",
+"hoca": "",
+"b": [
+"Adını Gazne’den alır; kurucusu Alptegin."
+]
+},
+{
+"id": "buyuk-selcuklu",
+"ad": "Büyük Selçuklular",
+"t0": 1040,
+"t1": 1194,
+"en": 34.4,
+"boy": 54.6,
+"ikon": "camiE",
+"ozet": "Eyvanlı avlu ve tuğla kubbenin ustası İran Selçukluları.",
+"hoca": "Keşan seramiği = Büyük Selçuklu.",
+"b": [
+"Oğuzların Kınık boyu. Vezir Nizamülmülk medreseleri kurdu. İran’da tuğla, Anadolu’da taş.",
+"1071 Malazgirt’ten sonra beylikler: Saltuklu (Erzurum), Mengücekli (Divriği, Erzincan), Danişmentli (Sivas, Tokat), Artuklu (Mardin, Hasankeyf)."
+]
+},
+{
+"id": "anadolu-selcuklu",
+"ad": "Anadolu Selçukluları",
+"t0": 1077,
+"t1": 1308,
+"en": 38.6,
+"boy": 34.9,
+"ikon": "medrese",
+"ozet": "Taş taç kapılar, çinili medreseler, kervansaraylar.",
+"hoca": "Ahşap direkli camiler ve Divriği mutlaka.",
+"b": [
+"Başkentleri önce İznik, sonra Konya. 1243 Kösedağ’da Moğollara yenildiler.",
+"Kervansaraylar yaklaşık 30 km arayla; yolcu üç gün ücretsiz kalırdı.",
+"Terimler: taç kapı, eyvan, kündekari (çivisiz ahşap geçme), mumyalık, darüşşifa."
+]
+},
+{
+"id": "nasri",
+"ad": "Nasriler",
+"t0": 1230,
+"t1": 1492,
+"en": 36.6,
+"boy": -2.6,
+"ikon": "elhamra",
+"ozet": "İspanya’daki son İslam devleti.",
+"hoca": "Elhamra Granada’da, Kurtuba Camii Córdoba’da; karıştırma.",
+"b": [
+"Son dönem Endülüs sanatı: yazı, alçı ve suyla süslü saraylar."
+]
+},
+{
+"id": "osmanli",
+"ad": "Osmanlılar",
+"t0": 1299,
+"t1": 1922,
+"en": 40.2,
+"boy": 31.0,
+"ikon": "cami",
+"ozet": "Derslerde az geçen, geçmiş sınavda Yeşil Cami’yle çıkan dönem.",
+"hoca": "Final sınırı Eşrefoğlu Camii; hoca Osmanlı’ya geçmedi.",
+"b": [
+"Ayasofya’yı camiye çevirdiler, mozaikleri kırmayıp sıvayla kapattılar. 19. yüzyılda birçok eser yurt dışına götürüldü."
+]
+}
+]
+}
