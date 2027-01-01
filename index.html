@@ -115,6 +115,10 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.3;stro
 .tanim{margin:0 0 14px;font-size:18px}
 .galeri{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px 12px;padding:0 18px;scroll-padding:0 18px;scrollbar-width:none}
 .galeri::-webkit-scrollbar{display:none}
+.gsar{position:relative}
+.gok{display:none;position:absolute;top:92px;width:44px;height:44px;border-radius:50%;background:var(--panel);color:#fff;place-items:center;box-shadow:var(--golge)}
+.g0{left:-8px}.g1{right:-8px}
+@media (any-hover:hover) and (any-pointer:fine){.gok:not([hidden]){display:grid}.gok:hover{background:var(--camgobegi);color:var(--koyu)}.galeri{cursor:grab}.galeri button{cursor:inherit}.galeri .tek{cursor:zoom-in}.lej{flex-wrap:wrap}}
 .galeri button{flex:none;scroll-snap-align:start;height:228px;border-radius:16px;overflow:hidden;background:#0f0f35;max-width:100%}
 .galeri button.tek{width:100%}
 .galeri img{display:block;height:100%;width:auto;max-width:100%;object-fit:cover}

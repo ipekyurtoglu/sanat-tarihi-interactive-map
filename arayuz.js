@@ -49,6 +49,7 @@ const aralik=u=>u.t1<=0?`MÖ ${nokta(-u.t0)}–${nokta(-u.t1)}`:u.t0<0?`MÖ ${no
 const liste=l=>`<ul class="liste">${l.map(satir).join('')}</ul>`;
 const modDugme=()=>ozet?'<button class="ana a2" data-mod="1">Detaylı anlatımı aç</button>':'';
 
+const OK='<svg class="i" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></svg>';
 function eserKart(e,o={}){
   const y=YER[e.yer],ms=e.muze.map(m=>MUZE[m]),tasindi=!!(e._geldi||e._via||ms.some(m=>m.n.angleTo(y.n)>=.0035&&!e.oksuz));
   const im=ozet?e.img.slice(0,1):e.img,gor=im.map(([n,w,h],i)=>`<button data-g="${i}" class="${im.length===1?'tek':''}" aria-label="Görseli büyüt"><img ${kaynak(n)} width="${w}" height="${h}" alt="${esc(e.ad)}${i?', görsel '+(i+1):''}" ${i?'loading="lazy"':''}></button>`).join('');
@@ -60,11 +61,11 @@ function eserKart(e,o={}){
   const hoca=e.hoca?`<div class="hoca"><h3>Hocanın Önemsediği Noktalar</h3>${(ozet?e.hoca.slice(0,1):e.hoca).map(s=>`<p>${esc(s)}</p>`).join('')}${e.final&&!e.hoca.some(x=>/finalde/.test(x))?'<p>★ Geçmiş finalde de çıktı.</p>':''}</div>`:'';
   const yol=tasindi||e.hik?`<div class="yolcu"><h3>${tasindi?'Eserin yolculuğu':'Başına gelenler'}</h3>${e.hik?`${e.hik[0]?`<p>${esc(e.hik[0])}</p>`:''}${e.hik[1]&&!ozet?`<p><small>Ek bilgi, derste geçmedi: ${esc(e.hik[1])}</small></p>`:''}`:''}${tasindi?'<button class="ana" data-git="yol">Rotayı küre üzerinde göster</button>':''}</div>`:'';
   const et=[e.final?'<span class="y">★ Finalde çıktı</span>':'',e.hoca&&!e.final?'<span class="y">Hoca vurguladı</span>':''].join('');
-  panelAc(`<h2>${esc(e.ad)}</h2>${et?`<div class="et">${et}</div>`:''}${gor?`<div class="galeri">${gor}</div>`:''}<p class="tanim">${esc(e.kisa)}</p><div class="bilgi">${sat.join('')}</div>
+  panelAc(`<h2>${esc(e.ad)}</h2>${et?`<div class="et">${et}</div>`:''}${gor?`<div class="gsar"><div class="galeri">${gor}</div>${im.length>1?`<button class="gok g0" data-ok="-1" aria-label="Önceki görsel" hidden>${OK.replace('m9.5 5 7 7-7 7','m14.5 5-7 7 7 7')}</button><button class="gok g1" data-ok="1" aria-label="Sonraki görsel">${OK}</button>`:''}</div>`:''}<p class="tanim">${esc(e.kisa)}</p><div class="bilgi">${sat.join('')}</div>
    ${ozet?'':hoca+yol+(e.b.length?`<h3>Derste ve slaytlarda</h3><ul class="not">${e.b.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:'')}
    ${ozet?(tasindi?'<button class="ana" data-git="yol" style="margin-bottom:8px">Müze rotasını göster</button>':''):''}
    ${!ozet&&e.emin?`<p class="dip">${esc(e.emin)}</p>`:''}${!ozet&&e.slayt?'<p class="dip">Slaytlardan eklendi; derste üstünde durulmadı ya da ders kaydı yok.</p>':''}${modDugme()}`,
-   y.ad,{geri:o.geri||null,sira:sira.length>1,yerinde:o.yerinde});
+   y.ad,{geri:o.geri||null,sira:sira.length>1,yerinde:o.yerinde});galeriOk();
 }
 function eserAc(e,o={}){
   secili=e;const orta=Math.round((e.t0+Math.min(e.t1,e.t0+300))/2);if(!kat.eser)katmanSec({eser:true});
@@ -112,6 +113,7 @@ pic.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)retu
   if(d.o)return olayAc(CG.olay.find(x=>x[0]===d.o),{geri});
   if(d.don!==undefined){katmanSec({zemin:'iklim'});const x=IK.donem[+d.don],y=IK.donem[+d.don+1];yilKoy(x[0]<-90000?-30000:Math.round((x[0]+Math.min(y?y[0]:1940,1940))/2/100)*100);zamanYaz();return iklimAc({geri})}
   if(d.mod)return modSec(false);
+  if(d.ok)return galeriGit(+d.ok);
   if(d.g!==undefined)return buyut(+d.g);
   const g=d.git;if(!g||!secili)return;const e=secili,y=YER[e.yer];
   if(g==='iklim'){yilKoy(Math.round((Math.max(e.t0,-20000)+Math.max(Math.min(e.t1,e.t0+300),-20000))/2));zamanYaz();katmanSec({zemin:'iklim'});return iklimAc({geri})}
@@ -127,6 +129,20 @@ $('ponce').onclick=()=>komsu(-1);$('psonra').onclick=()=>komsu(1);$('pkapat').on
 /* ---------- özet / detaylı ---------- */
 function modSec(o){ozet=o;try{localStorage.setItem('mod',o?'ozet':'detay')}catch{}$('mozet').setAttribute('aria-pressed',o);$('mdetay').setAttribute('aria-pressed',!o);if(acik&&!panel.classList.contains('kapali')&&!pic.querySelector('#ara'))acik()}
 $('mozet').onclick=()=>modSec(true);$('mdetay').onclick=()=>modSec(false);
+
+/* ---------- karttaki görseller: fareyle ok ve sürükleme ---------- */
+const galeri=()=>pic.querySelector('.galeri');
+function galeriOk(){const g=galeri(),b=pic.querySelectorAll('.gok');if(!g||!b.length)return;const x=g._h??g.scrollLeft,s=g.scrollWidth-g.clientWidth;b[0].hidden=x<4;b[1].hidden=x>s-4}
+function galeriGit(n,x){const g=galeri();if(!g)return;const s=g.scrollWidth-g.clientWidth,l=[...g.children].map(c=>Math.min(c.offsetLeft-g.firstElementChild.offsetLeft,s));x??=g._h??g.scrollLeft;
+  const h=n>0?l.find(v=>v>x+4)??s:n<0?l.findLast(v=>v<x-4)??0:l.reduce((a,v)=>Math.abs(v-x)<Math.abs(a-x)?v:a);
+  g._h=h;g.scrollTo({left:h,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});clearTimeout(g._z);g._z=setTimeout(()=>{g._h=undefined;g.style.scrollSnapType='';galeriOk()},600);galeriOk()}
+pic.addEventListener('scroll',e=>{if(e.target.classList?.contains('galeri'))galeriOk()},true);addEventListener('resize',galeriOk);
+{let g=null,x0,s0,cek=false;
+ pic.addEventListener('pointerdown',e=>{cek=false;if(e.pointerType!=='mouse'||e.button)return;g=e.target.closest('.galeri');if(g){x0=e.clientX;s0=g.scrollLeft}});
+ pic.addEventListener('dragstart',e=>{if(e.target.closest('.galeri'))e.preventDefault()});
+ addEventListener('pointermove',e=>{if(!g)return;const d=e.clientX-x0;if(!cek&&Math.abs(d)>5){cek=true;clearTimeout(g._z);g._h=undefined;g.style.scrollSnapType='none'}if(cek)g.scrollLeft=s0-d});
+ const bit=e=>{if(!g)return;const d=e.clientX-x0;g=null;if(cek)galeriGit(Math.abs(d)>40?-Math.sign(d):0,Math.abs(d)>40&&Math.abs(d)<200?s0:undefined)};addEventListener('pointerup',bit);addEventListener('pointercancel',bit);
+ pic.addEventListener('click',e=>{if(cek){cek=false;e.stopPropagation();e.preventDefault()}},true)}
 
 /* ---------- büyük görsel ---------- */
 let bi=0;const dlg=$('buyuk');
@@ -208,7 +224,7 @@ function rotaDugme(){$('brota').setAttribute('aria-pressed',rota)}
 $('brota').onclick=()=>{rota=!rota;rotaDugme();K.rota(rota);if(rota&&!K.uzak){const n=[...new Set(gorunen.flatMap(e=>e.muze.filter(m=>MUZE[m].n.angleTo(YER[e.yer].n)>.02).flatMap(m=>[MUZE[m].n,YER[e.yer].n])))];const q=n.filter(x=>x.angleTo(K.orta)<.75);if(q.length>1)K.sigdir(q,60,1100);else if(n.length>1)K.uc(40,24,K.esik()*.55,1200)}};
 $('bara').onclick=()=>{dur();sekme=sekme==='tarih'?'uyg':sekme;araAc(true)};$('bliste').onclick=()=>{dur();if(yakinYer)return yerAc(gorunen.filter(e=>e.yer===yakinYer),YER[yakinYer].ad);sekme='tarih';araAc(false)};
 $('barti').onclick=()=>K.adim(1.9);$('beksi').onclick=()=>K.adim(1/1.9);$('bdunya').onclick=()=>{kapat();K.dunya()};
-addEventListener('keydown',e=>{if(e.target.matches('input')&&e.key!=='Escape')return;if(dlg.open){if(e.key==='ArrowRight')buyut(bi+1);if(e.key==='ArrowLeft')buyut(bi-1);return}if(e.key==='Escape'){if(!$('katmenu').hidden)menu(false);else kapat()}else if(e.key==='+'||e.key==='=')K.adim(1.7);else if(e.key==='-')K.adim(1/1.7)});
+addEventListener('keydown',e=>{if(e.target.matches('input')&&e.key!=='Escape')return;if(dlg.open){if(e.key==='ArrowRight')buyut(bi+1);if(e.key==='ArrowLeft')buyut(bi-1);return}if(e.key==='Escape'){if(!$('katmenu').hidden)menu(false);else kapat()}else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(!panel.classList.contains('kapali')&&pic.querySelector('.gok')){e.preventDefault();galeriGit(e.key==='ArrowRight'?1:-1)}}else if(e.key==='+'||e.key==='=')K.adim(1.7);else if(e.key==='-')K.adim(1/1.7)});
 
 /* ---------- başlangıç ---------- */
 function tikla(es,yer){dur();if(es.length===1)return eserAc(es[0],{liste:[...gorunen].sort((a,b)=>a.t0-b.t0)});const y=YER[yer];if(K.G.k>K.YAY*.8)return yerAc(es,y.ad);K.uc(y.la,y.lo,clamp(270-es.length*5,175,245),1300)}
