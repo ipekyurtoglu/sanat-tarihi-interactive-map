@@ -19,7 +19,7 @@ let ESER=[],YER={},MUZE={},SEHIR={},UYG=[],secili=null,acik=null,rota=false,ozet
 try{ozet=localStorage.getItem('mod')==='ozet'}catch{}
 const kay=$('kaydir');
 let tam=null;const yilKoy=t=>{kay.value=yil2yer(t);tam=[kay.value,t]};
-const pencere=()=>{const p=+kay.value;return{p,t:tam&&tam[0]===kay.value?tam[1]:yuvarla(yer2yil(p)),a:yer2yil(Math.max(0,p-YARI)),b:yer2yil(Math.min(1,p+YARI))}};
+const pencere=()=>{const p=+kay.value;return{p,t:tam&&tam[0]===kay.value?tam[1]:yuvarla(yer2yil(p)),ham:tam&&tam[0]===kay.value?tam[1]:yer2yil(p),a:yer2yil(Math.max(0,p-YARI)),b:yer2yil(Math.min(1,p+YARI))}};
 // 400 ve sonrası görseller beşerli paketlerde (p/400.json, p/405.json …) durur: sitede en çok 512 dosya olabiliyor.
 const paketler={};
 function paket(n){const k=n-n%5;return(paketler[k]??=fetch(`p/${k}.json`).then(r=>{if(!r.ok)throw r.status;return r.json()}).catch(e=>{delete paketler[k];throw e})).then(l=>l.find(x=>x.n===n).d)}
@@ -130,7 +130,7 @@ let bekleyen=0;
 function zamanYaz(){const w=pencere();gorunen=ESER.filter(e=>e.t1>=w.a&&e.t0<=w.b);let ad='';for(const[t,d]of DONEM)if(w.t>=t)ad=d;
   $('yil').textContent=yilYaz(w.t);$('donem').textContent=ad;kay.setAttribute('aria-valuetext',`${yilYaz(w.t)}, ${ad}, ${gorunen.length} eser`);
   const r=$('aralik');r.setAttribute('x',Math.max(0,w.p-YARI)*1000);r.setAttribute('width',(Math.min(1,w.p+YARI)-Math.max(0,w.p-YARI))*1000);
-  $('bonce').disabled=w.t<=DURAK[0];$('bsonra').disabled=w.t>=DURAK.at(-1);sayacYaz();K?.goster(gorunen,w.t);kutuYaz()}
+  $('bonce').disabled=w.t<=DURAK[0];$('bsonra').disabled=w.t>=DURAK.at(-1);sayacYaz();K?.goster(gorunen,w.t,w.ham);kutuYaz()}
 let yakinYer=null;
 function sayacYaz(){let y=null;if(K?.yayik){const o=K.orta;let en=.016;for(const e of gorunen){const a=YER[e.yer].n.angleTo(o);if(a<en){en=a;y=e.yer}}}yakinYer=y;const n=y?gorunen.filter(e=>e.yer===y).length:gorunen.length,t=y?`${YER[y].kisa}: ${n} eser`:`${n} eser`;if($('sayac').textContent!==t)$('sayac').textContent=t}
 kay.addEventListener('input',()=>{dur();K?.dur();if(!panel.classList.contains('kapali')&&!pic.querySelector('#ara,[data-kal]'))kapat();if(!bekleyen)bekleyen=requestAnimationFrame(()=>{bekleyen=0;zamanYaz();if(acik&&(pic.querySelector('#ara')&&sekme==='tarih'||pic.querySelector('[data-kal]')))acik()})});
