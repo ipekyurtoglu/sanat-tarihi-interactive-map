@@ -173,7 +173,7 @@ $('bsonra').onclick=()=>{const t=ileri();dur();if(t!==undefined)yilaGit(t)};$('b
 function dur(){canlandir++;gidilen=null}
 
 /* ---------- katmanlar: iklim, sular, yükseklik ---------- */
-let IK=null,CG=null,iAdim=-1,bura=null,tipT=0;const kat={zemin:'',su:false,adlar:true,eser:true};
+let IK=null,CG=null,iAdim=-1,bura=null,tipT=0;const kat={zemin:'',su:false,adlar:true,eser:true,sehir:false};
 const imza=(n,d=1)=>(n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(d).replace('.',',');
 const adimBul=t=>{let j=0;IK.adim.forEach((a,i)=>{if(Math.abs(a-t)<Math.abs(IK.adim[j]-t))j=i});return j};
 const sonAdim=()=>IK.adim.indexOf(1900);
@@ -189,8 +189,23 @@ function katmanSec(o){Object.assign(kat,o);if('zemin' in o)ikBekle=false;if(kat.
   K.yerAc(g=>g.c==='olay'?kat.su:g.c==='irmak'?kat.su||kat.adlar:g.c==='deniz'?kat.su||kat.adlar||kat.zemin==='yuk':kat.adlar||kat.zemin==='yuk',
     g=>g.c==='irmak'&&kat.su||['sira','ova','dag'].includes(g.c)&&kat.zemin==='yuk'?g.k1:g.k2??g.k1);
   for(const b of document.querySelectorAll('[data-z]'))b.setAttribute('aria-pressed',b.dataset.z===kat.zemin);for(const b of document.querySelectorAll('.anah'))b.setAttribute('aria-pressed',!!kat[b.dataset.k]);
-  const ac=!!(kat.zemin||kat.su);$('bkat').classList.toggle('dolu',ac);$('kutu').hidden=!ac;$('kiklim').hidden=kat.zemin!=='iklim';$('kyuk').hidden=kat.zemin!=='yuk';$('ksu').hidden=!kat.su;bura=null;kutuYaz()}
-function kutuYaz(){if(CG){const t=pencere().t,n=CG.olay.filter(o=>t>=o[4]&&t<o[5]).length;$('dsay').textContent=n||''}if(kat.zemin!=='iklim'||!IK)return;const t=pencere().t,i=adimBul(t),d=IK.donem[donBul(t)];
+  if(kat.sehir&&!SE)sehirAl();$('ksehir').hidden=!kat.sehir;sehirYaz();const ac=!!(kat.zemin||kat.su||kat.sehir);$('bkat').classList.toggle('dolu',ac);$('kutu').hidden=!ac;$('kiklim').hidden=kat.zemin!=='iklim';$('kyuk').hidden=kat.zemin!=='yuk';$('ksu').hidden=!kat.su;bura=null;kutuYaz()}
+/* büyük şehirler */
+let SE=null,seT=null,sehM='tarih',sehB={1:1,2:1,3:1},sehI='';const binYaz=p=>p>=1000?String(Math.round(p/100)/10).replace('.',',')+' milyon':(p>=200?Math.round(p/10)*10:Math.round(p/5)*5)+' bin';
+function sehirAl(){if(seT)return;bilgi('Şehirler yükleniyor…');seT=fetch('sehir.json?v=f5bb5e12').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{const H=(x,i,o)=>({id:o+i,adlar:x[0],ad:Array.isArray(x[0])?'':x[0],n:K.yon(x[1],x[2]),la:x[1],lo:x[2]});SE={tarih:j.tarih.map((x,i)=>({...H(x,i,'t'),a:x[3]})),bugun:j.bugun.map((x,i)=>({...H(x,i,'b'),p:x[3]}))};$('bildir').hidden=true;sehirYaz()}).catch(()=>{seT=null;katmanSec({sehir:false});bilgi('Şehirler yüklenemedi. İnternet bağlantını kontrol et.')})}
+const ort=q=>(q[1]+(q[2]??q[1]))/2;
+function nufus(a,y){if(y<a[0][0])return y<a[0][0]-25?0:ort(a[0]);const z=a.at(-1);if(y>z[0])return y>z[0]+25?0:ort(z);for(let i=1;i<a.length;i++)if(y<=a[i][0]){const p=a[i-1],q=a[i];return ort(p)+(ort(q)-ort(p))*(y-p[0])/Math.max(1,q[0]-p[0])}return ort(z)}
+const adi=(s,y)=>Array.isArray(s.adlar)?s.adlar.filter(x=>y>=x[0]).at(-1)[1]:s.adlar;
+function sehirYaz(){if(!K)return;if(!kat.sehir||!SE){if(sehI){sehI='';K.sehirler([])}return}const y=pencere().t,i=sehM+(sehM==='tarih'?y:'')+Object.values(sehB);if(i===sehI)return;sehI=i;
+  const say={1:0,2:0,3:0},l=[];for(const s of SE[sehM]){const p=sehM==='tarih'?nufus(s.a,y):s.p;if(p<99.5)continue;const b=p>=995?3:p>=495?2:1;say[b]++;if(sehB[b])l.push({id:s.id,s,ad:adi(s,y),n:s.n,p,b,yz:binYaz(p)})}
+  l.sort((a,b)=>b.p-a.p);K.sehirler(l);for(const b of document.querySelectorAll('[data-sb]')){b.setAttribute('aria-pressed',!!sehB[b.dataset.sb]);b.lastChild.textContent=nokta(say[b.dataset.sb])}
+  for(const b of document.querySelectorAll('[data-sm]'))b.setAttribute('aria-pressed',b.dataset.sm===sehM);
+  const top=say[1]+say[2]+say[3],e=$('syok');e.hidden=sehM==='bugun'||top>0;e.textContent=`${yilYaz(y)}: 100 bini aşan şehir bilinmiyor. Kentler henüz küçüktü.`}
+function sehirAc(s){dur();birak();acik=null;const o=s.s,y=pencere().t,bu=sehM==='bugun',ar=q=>q[2]>q[1]?`${binYaz(q[1])} – ${binYaz(q[2])}`:binYaz(q[1]);
+  panelAc(`<h2>${esc(s.ad)}</h2><div class="et"><span>${bu?'2025':yilYaz(y)}</span><span>${s.b===3?'1 milyon üstü':s.b===2?'500 bin üstü':'100 bin üstü'}</span></div><p class="tanim">${bu?'Bugün':'Bu tarihte'} yaklaşık ${binYaz(s.p)} kişi.</p>${bu?'':`<table class="tablo"><thead><tr><th>Yıl</th><th>Tahmini nüfus</th></tr></thead><tbody>${o.a.filter(q=>q.length<4).map(q=>`<tr><td>${yilYaz(q[0])}</td><td>${ar(q)}</td></tr>`).join('')}</tbody></table><p class="dip">Eski nüfuslar tahmindir; tarihçiler farklı sayılar verir. Aralık varsa haritada ortası kullanıldı.</p>`}${bu?'<p class="dip">Belediye sınırı değil, bitişik kent alanı sayılır. Bu yüzden resmî il ve belediye nüfuslarından farklı olabilir.</p>':''}
+   ${kaynaklar(bu?[['https://population.un.org/wup/','BM, World Urbanization Prospects 2025']]:[['https://doi.org/10.1038/sdata.2016.34','Reba, Reitsma ve Seto 2016 (Chandler’ın verisi)'],['https://en.wikipedia.org/wiki/Historical_urban_community_sizes','Tarihçilerin tahminleri, yan yana']])}`,'Büyük şehirler')}
+$('ksehir').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sm)sehM=b.dataset.sm;else sehB[b.dataset.sb]=sehB[b.dataset.sb]?0:1;sehirYaz()});
+function kutuYaz(){sehirYaz();if(CG){const t=pencere().t,n=CG.olay.filter(o=>t>=o[4]&&t<o[5]).length;$('dsay').textContent=n||''}if(kat.zemin!=='iklim'||!IK)return;const t=pencere().t,i=adimBul(t),d=IK.donem[donBul(t)];
   $('iac').children[0].textContent='İklim, '+yilYaz(IK.adim[i]);$('iac').children[1].textContent=d[1];$('ionce').disabled=i<=0;$('isonra').disabled=i>=sonAdim();
   if(i!==iAdim){iAdim=i;K.iklimAdim(i,h=>{const once=iHata;iHata=!!h;if(h){iAdim=-1;$('ilej').textContent='İklim haritası yüklenemedi. Başka bir tarih dene ya da sayfayı yenile.'}else{tipYaz();if(acik&&panelAcik()&&pic.querySelector('[data-kal]')&&pic.querySelector('.tipler')){const y=pic.scrollTop;acik();pic.scrollTop=y}}if(once!==iHata)K.katman({...kat,zemin:iHata?'':kat.zemin})})}}
 function gorunenTip(){return[...K.gorus()].filter(([k])=>k).sort((a,b)=>b[1]-a[1])}
@@ -234,7 +249,7 @@ addEventListener('keydown',e=>{if(e.target.matches('input')&&e.key!=='Escape')re
 function tikla(es,yer){dur();if(es.length===1)return eserAc(es[0],{liste:[...gorunen].sort((a,b)=>a.t0-b.t0)});const y=YER[yer];if(K.G.k>K.YAY*.8)return yerAc(es,y.ad);K.uc(y.la,y.lo,clamp(270-es.length*5,175,245),1300)}
 const hata=m=>{$('yukle').hidden=false;$('yukle').firstChild.textContent=m};
 if(!window.THREE)hata('3D kitaplığı yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.');
-else{try{K=Kure($('kure'),$('kat'),{tikla,uygarlik:u=>{dur();uyAc(u)},muze:s=>{dur();muzeAc(s,{geri:panelAcik()?buraya():null})},baglam:k=>{if(k){hata('Görüntü durdu, geri geliyor');return}$('yukle').hidden=true;iAdim=-1;kutuYaz()},dokundu:()=>{dur();if(!$('katmenu').hidden)menu(false)},olmadi:m=>bilgi(m),yer:(la,lo)=>{if(kat.zemin==='iklim'){bura=[la,lo];tipYaz()}},boyut:olc,kare:(k,e)=>{sayacYaz();$('baslik').classList.toggle('yok',k>e*.45||document.body.classList.contains('panelli')||!!(kat.zemin||kat.su||rota))}})}catch(x){console.error(x)}
+else{try{K=Kure($('kure'),$('kat'),{tikla,uygarlik:u=>{dur();uyAc(u)},muze:s=>{dur();muzeAc(s,{geri:panelAcik()?buraya():null})},baglam:k=>{if(k){hata('Görüntü durdu, geri geliyor');return}$('yukle').hidden=true;iAdim=-1;kutuYaz()},dokundu:()=>{dur();if(!$('katmenu').hidden)menu(false)},olmadi:m=>bilgi(m),sehir:s=>sehirAc(s),yer:(la,lo)=>{if(kat.sehir){const v=K.yon(la,lo),e=Math.min(.12,17/K.G.k/57.3);let s=null,en=e;for(const x of K.sehirListe()){const d=x.n.angleTo(v)*(x.b===3?.7:x.b===2?.85:1);if(d<en){en=d;s=x}}if(s)return sehirAc(s)}if(kat.zemin==='iklim'){bura=[la,lo];tipYaz()}},boyut:olc,kare:(k,e)=>{sayacYaz();$('baslik').classList.toggle('yok',k>e*.45||document.body.classList.contains('panelli')||!!(kat.zemin||kat.su||kat.sehir||rota))}})}catch(x){console.error(x)}
  if(!K)hata('Bu tarayıcı 3D görüntüyü açamadı. Sayfayı Safari ya da Chrome’da açmayı dene.');
  else{const al=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
  modSec(ozet);olc();
